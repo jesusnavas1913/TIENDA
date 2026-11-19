@@ -18,9 +18,15 @@ const roundCop = (val: number) => Math.max(100, Math.round(val))
 
 // Fórmula Grandes Industrias: Precio = Costo / (1 - Margen/100)
 const calcIndustrialPrice = (cost: number, marginPct: number) => {
-  const safe = Math.min(95, Math.max(0, Number(marginPct) || 0))
+  const safe = Math.min(95, Math.max(-90, Number(marginPct) || 0))
   const divisor = Math.max(0.05, (100 - safe) / 100)
   return roundCop(cost / divisor)
+}
+
+// Fórmula Inversa: Porcentaje = (1 - Costo / Precio) * 100
+const calcIndustrialMarginFromPrice = (cost: number, price: number) => {
+  if (!price || price <= 0 || !cost || cost <= 0) return 0
+  return Math.round((1 - cost / price) * 100)
 }
 
 const formatCop = (val: number) =>
@@ -547,11 +553,129 @@ const POSBarcodeManagerPage = () => {
       })
   }, [products, selectedPasillo, selectedMarginFilter, search])
 
+  // Bidirectional Price <-> Percentage Row Editor
+  const updateCatalogRow = (
+    item: any,
+    field: "costCop" | "detalPct" | "detalPrice" | "mayorPct" | "mayorPrice" | "mayorUnitPrice" | "mayorUnits",
+    rawValue: number
+  ) => {
+    const val = Math.max(0, Number(rawValue) || 0)
+    const cur = rowEdits[item.id] || {
+      costCop: item.costCop,
+      detalPct: item.detalPct,
+      detalPrice: item.detalPrice,
+      mayorPct: item.mayorPct,
+      mayorPrice: item.mayorPrice,
+      mayorUnits: item.mayorUnits,
+    }
+    const next = { ...cur }
+
+    if (field === "costCop") {
+      next.costCop = val
+      if (val > 0) {
+        next.detalPrice = calcIndustrialPrice(val, next.detalPct)
+        next.mayorPrice = calcIndustrialPrice(val * Math.max(1, next.mayorUnits), next.mayorPct)
+      }
+    } else if (field === "mayorUnits") {
+      next.mayorUnits = Math.max(1, val)
+      next.mayorPrice = calcIndustrialPrice(next.costCop * next.mayorUnits, next.mayorPct)
+    } else if (field === "detalPct") {
+      next.detalPct = val
+      next.detalPrice = calcIndustrialPrice(next.costCop, val)
+    } else if (field === "detalPrice") {
+      next.detalPrice = val
+      next.detalPct = calcIndustrialMarginFromPrice(next.costCop, val)
+    } else if (field === "mayorPct") {
+      next.mayorPct = val
+      next.mayorPrice = calcIndustrialPrice(next.costCop * Math.max(1, next.mayorUnits), val)
+    } else if (field === "mayorPrice") {
+      next.mayorPrice = val
+      next.mayorPct = calcIndustrialMarginFromPrice(next.costCop * Math.max(1, next.mayorUnits), val)
+    } else if (field === "mayorUnitPrice") {
+      next.mayorPrice = Math.round(val * Math.max(1, next.mayorUnits))
+      next.mayorPct = calcIndustrialMarginFromPrice(next.costCop, val)
+    }
+
+    setRowEdits((prev) => ({ ...prev, [item.id]: next }))
+  }
+
+  const handleSaveRowEdit = async (item: any) => {
+    const edit = rowEdits[item.id]
+    if (!edit) return
+    setSavingId(item.id)
+    try {
+      const res = await fetch("/admin/pos-manager", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "update",
+          productId: item.id,
+          costCop: edit.costCop,
+          detalMarginPct: edit.detalPct,
+          mayorMarginPct: edit.mayorPct,
+          mayorUnits: edit.mayorUnits,
+          detalPriceCop: edit.detalPrice,
+          mayorPriceCop: edit.mayorPrice,
+        }),
+      })
+      if (!res.ok) throw new Error()
+      toast.success(`✅ Guardado "${item.title}" (${edit.detalPct}% Detal / ${edit.mayorPct}% Mayor)`)
+      setRowEdits((prev) => {
+        const copy = { ...prev }
+        delete copy[item.id]
+        return copy
+      })
+      await loadData()
+    } catch {
+      toast.error("Error al guardar cambios")
+    } finally {
+      setSavingId(null)
+    }
+  }
+
+  const handleSaveAllEdits = async () => {
+    const ids = Object.keys(rowEdits)
+    if (ids.length === 0) return
+    setSavingId("all")
+    try {
+      let saved = 0
+      for (const id of ids) {
+        const edit = rowEdits[id]
+        const res = await fetch("/admin/pos-manager", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "update",
+            productId: id,
+            costCop: edit.costCop,
+            detalMarginPct: edit.detalPct,
+            mayorMarginPct: edit.mayorPct,
+            mayorUnits: edit.mayorUnits,
+            detalPriceCop: edit.detalPrice,
+            mayorPriceCop: edit.mayorPrice,
+          }),
+        })
+        if (res.ok) saved++
+      }
+      toast.success(`✅ Se guardaron ${saved} productos actualizados`)
+      setRowEdits({})
+      await loadData()
+    } catch {
+      toast.error("Error guardando cambios múltiples")
+    } finally {
+      setSavingId(null)
+    }
+  }
+
   // Save quick margin change on catalog item
   const handleSaveCatalogItemMargin = async (item: any, detalPct: number, mayorPct: number) => {
     setSavingId(item.id)
-    const newDetalPrice = calcIndustrialPrice(item.costCop, detalPct)
-    const newMayorPrice = calcIndustrialPrice(item.costCop * item.mayorUnits, mayorPct)
+    const curCost = rowEdits[item.id]?.costCop ?? item.costCop
+    const curUnits = rowEdits[item.id]?.mayorUnits ?? item.mayorUnits
+    const newDetalPrice = calcIndustrialPrice(curCost, detalPct)
+    const newMayorPrice = calcIndustrialPrice(curCost * curUnits, mayorPct)
 
     try {
       const res = await fetch("/admin/pos-manager", {
@@ -561,16 +685,21 @@ const POSBarcodeManagerPage = () => {
         body: JSON.stringify({
           action: "update",
           productId: item.id,
-          costCop: item.costCop,
+          costCop: curCost,
           detalMarginPct: detalPct,
           mayorMarginPct: mayorPct,
-          mayorUnits: item.mayorUnits,
+          mayorUnits: curUnits,
           detalPriceCop: newDetalPrice,
           mayorPriceCop: newMayorPrice,
         }),
       })
       if (!res.ok) throw new Error()
-      toast.success(`Margen actualizado para "${item.title}"`)
+      toast.success(`Margen ${detalPct}%/${mayorPct}% aplicado a "${item.title}"`)
+      setRowEdits((prev) => {
+        const copy = { ...prev }
+        delete copy[item.id]
+        return copy
+      })
       await loadData()
     } catch {
       toast.error("Error al actualizar precio")
@@ -1164,87 +1293,180 @@ const POSBarcodeManagerPage = () => {
             ))}
           </div>
 
-          {/* PRODUCT LIST */}
+          {/* BARRA DE GUARDADO RÁPIDO SI HAY CAMBIOS PENDIENTES */}
+          {Object.keys(rowEdits).length > 0 && (
+            <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl flex items-center justify-between gap-3">
+              <div className="text-xs font-bold text-amber-900">
+                ✏️ Tienes {Object.keys(rowEdits).length} producto(s) con cambios de precio o porcentaje sin guardar.
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  size="small"
+                  variant="secondary"
+                  type="button"
+                  onClick={() => setRowEdits({})}
+                >
+                  Descartar
+                </Button>
+                <Button
+                  size="small"
+                  variant="primary"
+                  type="button"
+                  isLoading={savingId === "all"}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                  onClick={handleSaveAllEdits}
+                >
+                  💾 Guardar Todos ({Object.keys(rowEdits).length})
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* PRODUCT LIST WITH BIDIRECTIONAL EDITING (% <-> $) */}
           <div className="overflow-x-auto border rounded-xl">
             <Table>
               <Table.Header>
                 <Table.Row className="bg-ui-bg-subtle">
-                  <Table.HeaderCell>Foto</Table.HeaderCell>
-                  <Table.HeaderCell>Producto & Código</Table.HeaderCell>
-                  <Table.HeaderCell>Pasillo</Table.HeaderCell>
-                  <Table.HeaderCell>Costo Base</Table.HeaderCell>
-                  <Table.HeaderCell>Margen & Detal</Table.HeaderCell>
-                  <Table.HeaderCell>Empaque & Mayor</Table.HeaderCell>
-                  <Table.HeaderCell>PUM</Table.HeaderCell>
+                  <Table.HeaderCell>Producto & Pasillo</Table.HeaderCell>
+                  <Table.HeaderCell>Costo Base ($ COP)</Table.HeaderCell>
+                  <Table.HeaderCell>Detal (1-5 uds): % ↔ $</Table.HeaderCell>
+                  <Table.HeaderCell>Mayor (6+ uds / Paca): % ↔ $</Table.HeaderCell>
                   <Table.HeaderCell className="text-right">Acciones</Table.HeaderCell>
                 </Table.Row>
               </Table.Header>
 
               <Table.Body>
                 {filteredProducts.map((p) => {
-                  const pum = Math.round(p.mayorPrice / Math.max(1, p.mayorUnits))
+                  const isEdited = Boolean(rowEdits[p.id])
+                  const cur = rowEdits[p.id] || {
+                    costCop: p.costCop,
+                    detalPct: p.detalPct,
+                    detalPrice: p.detalPrice,
+                    mayorPct: p.mayorPct,
+                    mayorPrice: p.mayorPrice,
+                    mayorUnits: p.mayorUnits,
+                  }
+                  const unitMayorPrice = Math.round(cur.mayorPrice / Math.max(1, cur.mayorUnits))
+
                   return (
-                    <Table.Row key={p.id} className="hover:bg-ui-bg-subtle/40 transition">
+                    <Table.Row
+                      key={p.id}
+                      className={`transition ${isEdited ? "bg-amber-50/50" : "hover:bg-ui-bg-subtle/40"}`}
+                    >
                       <Table.Cell>
-                        <img
-                          src={p.imageUrl}
-                          alt={p.title}
-                          className="w-10 h-10 object-cover rounded-lg border bg-ui-bg-subtle"
-                        />
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={p.imageUrl}
+                            alt={p.title}
+                            className="w-10 h-10 object-cover rounded-lg border bg-ui-bg-subtle shrink-0"
+                          />
+                          <div>
+                            <div className="font-bold text-xs text-ui-fg-base line-clamp-1">{p.title}</div>
+                            <div className="flex items-center gap-1.5 mt-0.5">
+                              <Badge color="blue" className="text-[10px] font-bold">
+                                {p.categoryName}
+                              </Badge>
+                              <span className="font-mono text-[10px] text-ui-fg-muted">{p.barcode}</span>
+                            </div>
+                          </div>
+                        </div>
                       </Table.Cell>
 
+                      {/* COSTO BASE EDITABLE */}
                       <Table.Cell>
-                        <div className="font-bold text-xs text-ui-fg-base">{p.title}</div>
-                        <div className="font-mono text-[10px] text-ui-fg-muted">{p.barcode}</div>
+                        <div className="w-24">
+                          <Input
+                            type="number"
+                            size="small"
+                            value={cur.costCop}
+                            onChange={(e) => updateCatalogRow(p, "costCop", Number(e.target.value))}
+                            className="font-mono text-xs font-bold"
+                          />
+                        </div>
                       </Table.Cell>
 
+                      {/* DETAL BIDIRECCIONAL: % <-> $ */}
                       <Table.Cell>
-                        <Badge color="blue" className="text-[10px] font-bold">
-                          {p.categoryName}
-                        </Badge>
-                      </Table.Cell>
-
-                      <Table.Cell>
-                        <span className="font-mono font-bold text-xs">
-                          {formatCop(p.costCop)}
-                        </span>
-                      </Table.Cell>
-
-                      <Table.Cell>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono font-black text-xs text-emerald-700">
-                            {formatCop(p.detalPrice)}
-                          </span>
-                          <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1 rounded">
-                            {p.detalPct}%
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-16" title="Porcentaje Detal (%) - Cambia y calcula el precio">
+                              <Input
+                                type="number"
+                                size="small"
+                                value={cur.detalPct}
+                                onChange={(e) => updateCatalogRow(p, "detalPct", Number(e.target.value))}
+                                className="font-mono text-xs font-bold text-emerald-700"
+                              />
+                            </div>
+                            <span className="text-xs font-bold text-emerald-700">%</span>
+                            <span className="text-xs text-ui-fg-muted">↔</span>
+                            <div className="w-24" title="Precio Detal manual ($ COP) - Cambia y calcula el %">
+                              <Input
+                                type="number"
+                                size="small"
+                                value={cur.detalPrice}
+                                onChange={(e) => updateCatalogRow(p, "detalPrice", Number(e.target.value))}
+                                className="font-mono text-xs font-black text-emerald-800"
+                              />
+                            </div>
+                          </div>
+                          <span className="text-[10px] text-ui-fg-muted">
+                            Ganancia ud: {formatCop(cur.detalPrice - cur.costCop)}
                           </span>
                         </div>
                       </Table.Cell>
 
+                      {/* MAYOR BIDIRECCIONAL: % <-> $ (UNIDAD 6+ Y PACA) */}
                       <Table.Cell>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono font-black text-xs text-blue-700">
-                            {formatCop(p.mayorPrice)}
-                          </span>
-                          <span className="text-[10px] text-ui-fg-muted font-bold">
-                            (x{p.mayorUnits})
-                          </span>
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center gap-1.5">
+                            <div className="w-16" title="Porcentaje Mayorista (%) - Cambia y calcula precios">
+                              <Input
+                                type="number"
+                                size="small"
+                                value={cur.mayorPct}
+                                onChange={(e) => updateCatalogRow(p, "mayorPct", Number(e.target.value))}
+                                className="font-mono text-xs font-bold text-blue-700"
+                              />
+                            </div>
+                            <span className="text-xs font-bold text-blue-700">%</span>
+                            <span className="text-xs text-ui-fg-muted">↔</span>
+                            <div className="w-24" title="Precio unitario desde 6 uds ($ COP)">
+                              <Input
+                                type="number"
+                                size="small"
+                                value={unitMayorPrice}
+                                onChange={(e) => updateCatalogRow(p, "mayorUnitPrice", Number(e.target.value))}
+                                className="font-mono text-xs font-black text-blue-800"
+                              />
+                            </div>
+                            <span className="text-[10px] font-bold text-blue-700 whitespace-nowrap">/ ud (6+)</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-[10px] text-ui-fg-muted">
+                            <span>Paca x{cur.mayorUnits}: <b>{formatCop(cur.mayorPrice)}</b></span>
+                          </div>
                         </div>
-                      </Table.Cell>
-
-                      <Table.Cell>
-                        <span className="font-mono text-xs text-ui-fg-muted">
-                          {formatCop(pum)} / ud
-                        </span>
                       </Table.Cell>
 
                       <Table.Cell className="text-right">
                         <div className="flex items-center justify-end gap-1">
+                          {isEdited && (
+                            <Button
+                              size="small"
+                              variant="primary"
+                              type="button"
+                              isLoading={savingId === p.id}
+                              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                              onClick={() => handleSaveRowEdit(p)}
+                            >
+                              💾 Guardar
+                            </Button>
+                          )}
                           <button
                             type="button"
                             onClick={() => handleSaveCatalogItemMargin(p, 20, 15)}
                             className="px-2 py-1 text-[10px] font-bold rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200"
-                            title="Re-aplicar 20% Detal y 15% Mayor"
+                            title="Restablecer 20% Detal y 15% Mayor"
                           >
                             20/15%
                           </button>

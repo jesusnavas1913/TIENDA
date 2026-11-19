@@ -354,13 +354,24 @@ export default function QuickSupermarketCatalog({
           {filteredProducts.map((p) => {
             const pricing = getProductPricing(p)
             const qty = quantities[p.id] || 1
+            const isAutoMayor = saleMode === "detal" && qty >= 6
+            const effectiveUnitPrice =
+              saleMode === "mayor"
+                ? pricing.mayorPrice
+                : isAutoMayor
+                ? pricing.pumMayor
+                : pricing.detalPrice
             const isAdding = addingId === p.id
             const isAdded = addedId === p.id
 
             return (
               <div
                 key={p.id}
-                className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all p-3 sm:p-4 flex flex-col justify-between"
+                className={`bg-white rounded-2xl border transition-all p-3 sm:p-4 flex flex-col justify-between ${
+                  isAutoMayor
+                    ? "border-amber-400 shadow-md ring-1 ring-amber-300/50"
+                    : "border-slate-200 hover:border-slate-300 hover:shadow-md"
+                }`}
               >
                 <div>
                   {/* Foto de Producto Limpia */}
@@ -376,6 +387,10 @@ export default function QuickSupermarketCatalog({
                       {saleMode === "mayor" ? (
                         <span className="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
                           📦 MAYOR ({pricing.mayorUnits} uds)
+                        </span>
+                      ) : isAutoMayor ? (
+                        <span className="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
+                          🎉 MAYORISTA (6+ uds)
                         </span>
                       ) : (
                         <span className="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
@@ -402,12 +417,22 @@ export default function QuickSupermarketCatalog({
                   <div className="flex items-baseline justify-between gap-1 mb-2">
                     <div>
                       <div className="font-mono text-base sm:text-lg font-black text-slate-900 leading-tight">
-                        $ {pricing.activePrice.toLocaleString("es-CO")}
+                        $ {effectiveUnitPrice.toLocaleString("es-CO")}
                         <span className="text-[10px] font-normal text-slate-400 ml-1">COP</span>
                       </div>
                       {saleMode === "mayor" && pricing.ahorroUnidad > 0 && (
                         <div className="text-[10px] text-emerald-700 font-bold">
                           ${pricing.pumMayor.toLocaleString("es-CO")}/ud • Ahorras ${pricing.ahorroUnidad.toLocaleString("es-CO")}
+                        </div>
+                      )}
+                      {saleMode === "detal" && isAutoMayor && pricing.ahorroUnidad > 0 && (
+                        <div className="text-[10px] text-amber-700 font-extrabold">
+                          ¡15% Mayor activo! Ahorras ${((pricing.detalPrice - pricing.pumMayor) * qty).toLocaleString("es-CO")}
+                        </div>
+                      )}
+                      {saleMode === "detal" && !isAutoMayor && pricing.pumMayor < pricing.detalPrice && (
+                        <div className="text-[10px] text-slate-500 font-semibold">
+                          6+ uds: <span className="text-blue-700 font-bold">$ {pricing.pumMayor.toLocaleString("es-CO")}/ud</span>
                         </div>
                       )}
                     </div>
