@@ -76,12 +76,16 @@ const SUB_FILTERS: Record<
 
 export default function QuickSupermarketCatalog({
   products,
+  initialCategory = "all",
 }: {
   products: HttpTypes.StoreProduct[]
+  initialCategory?: string
 }) {
   const [saleMode, setSaleMode] = useState<SaleMode>("detal")
-  const [selectedCategory, setSelectedCategory] = useState<string>("all")
-  const [selectedSubFilter, setSelectedSubFilter] = useState<string>("Todos")
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory)
+  const [selectedSubFilter, setSelectedSubFilter] = useState<string>(
+    SUB_FILTERS[initialCategory]?.[0]?.label || "Todos"
+  )
   const [searchQuery, setSearchQuery] = useState<string>("")
   const [addingId, setAddingId] = useState<string | null>(null)
   const [addedId, setAddedId] = useState<string | null>(null)
@@ -134,7 +138,9 @@ export default function QuickSupermarketCatalog({
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase()
         const titleMatch = p.title.toLowerCase().includes(q)
-        const barcodeMatch = (p.metadata as any)?.barcode?.toLowerCase().includes(q)
+        const metaObj = (p.metadata || {}) as Record<string, unknown>
+        const barcodeVal = typeof metaObj.barcode === "string" ? metaObj.barcode : ""
+        const barcodeMatch = barcodeVal.toLowerCase().includes(q)
         if (!titleMatch && !barcodeMatch) return false
       }
 
@@ -158,18 +164,23 @@ export default function QuickSupermarketCatalog({
           v.sku?.toUpperCase().startsWith("MAYOR")
       ) || variants[1] || variants[0]
 
-    const getCop = (v: any, fallback = 3000) => {
+    type VariantWithPrices = HttpTypes.StoreProductVariant & {
+      prices?: { amount?: number; currency_code?: string }[]
+    }
+
+    const getCop = (v: VariantWithPrices | undefined, fallback = 3000) => {
       const calc = v?.calculated_price
       if (calc?.calculated_amount != null) {
         return calc.calculated_amount
       }
-      const p = v?.prices?.find((x: any) => x.currency_code?.toLowerCase() === "cop")
+      const p = v?.prices?.find((x) => x.currency_code?.toLowerCase() === "cop")
       return p?.amount || fallback
     }
 
-    const detalPrice = getCop(detalVar, 3000)
-    const mayorPrice = getCop(mayorVar, 2800)
-    const meta = (product.metadata || {}) as any
+    const detalPrice = getCop(detalVar as VariantWithPrices | undefined, 3000)
+    const mayorPrice = getCop(mayorVar as VariantWithPrices | undefined, 2800)
+    const meta = (product.metadata || {}) as Record<string, unknown>
+    const detalLabel = typeof meta.detal_label === "string" ? meta.detal_label : "Unidad"
     const ahorroUnidad = Math.max(0, detalPrice - mayorPrice)
 
     return {
@@ -177,11 +188,11 @@ export default function QuickSupermarketCatalog({
       mayorVar,
       detalPrice,
       mayorPrice,
-      detalLabel: meta.detal_label || "Unidad",
+      detalLabel,
       mayorLabel: "Precio Mayorista Tienda",
       ahorroUnidad,
       activePrice: saleMode === "mayor" ? mayorPrice : detalPrice,
-      activeLabel: saleMode === "mayor" ? "Precio Mayorista Tienda" : meta.detal_label || "Unidad",
+      activeLabel: saleMode === "mayor" ? "Precio Mayorista Tienda" : detalLabel,
       activeVariant: saleMode === "mayor" ? mayorVar : detalVar,
     }
   }

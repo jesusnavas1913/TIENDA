@@ -40,7 +40,7 @@ export default async function applyIndustrialMargins({ container }: ExecArgs) {
           v.sku?.toUpperCase().startsWith("DETAL")
       ) || variants[0]
 
-    const copPriceObj = detalVar?.prices?.find(
+    const copPriceObj = (detalVar as any)?.prices?.find(
       (pr: any) => pr.currency_code?.toLowerCase() === "cop"
     )
     const currentDetal = copPriceObj?.amount ?? 5000

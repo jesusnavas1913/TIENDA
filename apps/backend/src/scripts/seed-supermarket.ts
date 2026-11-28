@@ -50,7 +50,7 @@ export default async function seedColombiaStore({ container }: ExecArgs) {
     fields: ["id", "name", "currency_code", "countries.iso_2"],
   })
 
-  let coRegion = existingRegions.find(
+  let coRegion: any = existingRegions.find(
     (r: any) =>
       r.currency_code === "cop" ||
       r.countries?.some((c: any) => c.iso_2 === "co")
@@ -198,7 +198,7 @@ export default async function seedColombiaStore({ container }: ExecArgs) {
     entity: "product_option",
     fields: ["id", "title"],
   })
-  let modOption = existingOptions.find((o: any) => o.title === "Modalidad")
+  let modOption: any = existingOptions.find((o: any) => o.title === "Modalidad")
   if (!modOption) {
     const { result: options } = await createProductOptionsWorkflow(
       container

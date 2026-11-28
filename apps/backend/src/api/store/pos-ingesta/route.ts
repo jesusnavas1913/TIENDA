@@ -288,7 +288,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
         for (const v of variants) {
           const isMayor = v.title?.toLowerCase().includes("mayor") || v.sku?.startsWith("MAYOR")
           const targetAmount = isMayor ? newMayorPrice : newDetalPrice
-          const prices = v.prices || []
+          const prices = (v as any).prices || []
           const updatedPrices = prices.map((pr: any) => ({
             id: pr.id,
             amount: pr.currency_code?.toLowerCase() === "cop" ? targetAmount : pr.amount,

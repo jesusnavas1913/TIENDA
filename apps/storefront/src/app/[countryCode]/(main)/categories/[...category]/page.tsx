@@ -53,10 +53,10 @@ export default async function CategoryPage(props: Props) {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-teal-900 text-white py-10 border-b border-emerald-800/30">
+      <div className="bg-gradient-to-r from-green-950 via-green-900 to-green-800 text-white py-8 border-b-4 border-orange-500">
         <div className="content-container">
-          <span className="text-emerald-400 text-xs font-bold uppercase tracking-widest">
-            Pasillo del Supermercado • Precios Al Detal y Al por Mayor (COP)
+          <span className="text-amber-300 text-xs font-bold uppercase tracking-widest">
+            Max Ahorro Mayorista • Detal Personas y Mayorista Tiendas
           </span>
           <h1
             className="text-3xl sm:text-4xl font-extrabold mt-1"
@@ -64,9 +64,9 @@ export default async function CategoryPage(props: Props) {
           >
             {productCategory.name}
           </h1>
-          <p className="text-slate-300 text-sm mt-1 max-w-xl">
+          <p className="text-green-100 text-sm mt-1 max-w-xl">
             {productCategory.description ||
-              "Compara precios por unidad o por caja mayorista, revisa el PUM y agrega directo a tu carrito."}
+              "Todo para tu hogar o tu negocio con precios bajos siempre. Agrega directo a tu carrito y pide por WhatsApp."}
           </p>
         </div>
       </div>
