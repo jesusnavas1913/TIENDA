@@ -12,12 +12,12 @@ const Help = () => {
         <ul className="gap-y-2 flex flex-col">
           <li>
             <a
-              href="https://wa.me/573001234567?text=Hola%20S%C3%BAper%20Express%2C%20acabo%20de%20hacer%20un%20pedido%20y%20tengo%20una%20consulta"
+              href="https://wa.me/573207887306?text=Hola%20S%C3%BAper%20Express%2C%20acabo%20de%20hacer%20un%20pedido%20y%20tengo%20una%20consulta"
               target="_blank"
               rel="noreferrer"
               className="text-emerald-700 hover:text-emerald-900 font-bold underline"
             >
-              📲 Contactar Central Mayorista por WhatsApp (+57 300 123 4567)
+              📲 Contactar Central Mayorista por WhatsApp (+57 320 788 7306)
             </a>
           </li>
           <li>

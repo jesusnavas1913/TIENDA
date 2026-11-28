@@ -22,7 +22,7 @@ const Hero = () => {
             <div className="text-[11px] text-slate-400">Pacas, Cajas y Bultos</div>
           </div>
           <a
-            href="https://wa.me/573001234567?text=Hola%20S%C3%BAper%20Express%2C%20quisiera%20hacer%20un%20pedido"
+            href="https://wa.me/573207887306?text=Hola%20S%C3%BAper%20Express%2C%20quisiera%20hacer%20un%20pedido"
             target="_blank"
             rel="noreferrer"
             className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow"

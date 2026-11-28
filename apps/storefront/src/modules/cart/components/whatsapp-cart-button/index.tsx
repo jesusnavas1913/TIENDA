@@ -4,7 +4,7 @@ import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { useState } from "react"
 
-export const WHATSAPP_COLOMBIA_NUMBER = "573000000000"
+export const WHATSAPP_COLOMBIA_NUMBER = "573207887306"
 
 export function buildWhatsAppCartUrl(
   cart: HttpTypes.StoreCart,

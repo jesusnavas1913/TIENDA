@@ -7,7 +7,7 @@ const BRANCHES = [
     address: "Av. Principal Mayorista # 10-50 (Punto Físico y Despachos)",
     hours: "Lunes a Sábado: 6:00 AM - 8:30 PM | Domingos y Festivos: 7:00 AM - 4:00 PM",
     coverage: "Despachos express locales en 30 minutos y envíos mayoristas a todo el país",
-    phone: "+57 300 123 4567",
+    phone: "+57 320 788 7306",
     type: "Sede Única Oficial: Central Mayorista y Detal",
     mapEmbed:
       "https://www.openstreetmap.org/export/embed.html?bbox=-74.165%2C4.605%2C-74.035%2C4.715&layer=mapnik&marker=4.6533%2C-74.0836",
@@ -122,7 +122,7 @@ const StoreLocatorColombia = () => {
                       🗺️ Cómo llegar
                     </a>
                     <a
-                      href={`https://wa.me/573000000000?text=${encodeURIComponent(
+                      href={`https://wa.me/573207887306?text=${encodeURIComponent(
                         `Hola Súper Express Colombia, quiero hacer un pedido en la sede de ${branch.city}`
                       )}`}
                       target="_blank"
@@ -141,7 +141,7 @@ const StoreLocatorColombia = () => {
 
       {/* Floating WhatsApp Order Assistant Button */}
       <a
-        href="https://wa.me/573000000000?text=Hola%20S%C3%BAper%20Express%20Colombia%2C%20quiero%20cotizar%20un%20pedido%20al%20por%20mayor%20%2F%20detal"
+        href="https://wa.me/573207887306?text=Hola%20S%C3%BAper%20Express%20Colombia%2C%20quiero%20cotizar%20un%20pedido%20al%20por%20mayor%20%2F%20detal"
         target="_blank"
         rel="noreferrer"
         className="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl border-2 border-white flex items-center gap-2 hover:scale-105 transition-transform"

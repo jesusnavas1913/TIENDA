@@ -33,13 +33,13 @@ export default async function Nav() {
           </div>
           <div className="flex items-center gap-4 text-slate-300">
             <a
-              href="https://wa.me/573001234567?text=Hola%20S%C3%BAper%20Express%2C%20quisiera%20hacer%20un%20pedido"
+              href="https://wa.me/573207887306?text=Hola%20S%C3%BAper%20Express%2C%20quisiera%20hacer%20un%20pedido"
               target="_blank"
               rel="noreferrer"
               className="hover:text-emerald-300 transition-colors font-semibold flex items-center gap-1"
             >
               <span>📲 WhatsApp:</span>
-              <span className="text-white font-bold">+57 300 123 4567</span>
+              <span className="text-white font-bold">+57 320 788 7306</span>
             </a>
           </div>
         </div>

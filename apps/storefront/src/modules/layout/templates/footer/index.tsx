@@ -70,7 +70,7 @@ export default async function Footer() {
             </p>
             <div className="pt-2">
               <a
-                href="https://wa.me/573001234567?text=Hola%20S%C3%BAper%20Express%20Colombia%2C%20tengo%20una%20consulta"
+                href="https://wa.me/573207887306?text=Hola%20S%C3%BAper%20Express%20Colombia%2C%20tengo%20una%20consulta"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-black px-3.5 py-2 rounded-xl shadow-sm transition-transform hover:scale-105"
@@ -136,7 +136,7 @@ export default async function Footer() {
               <li>🚚 Despacho express en 30 minutos</li>
               <li>⏰ Lunes a Sábado: 6:00 AM - 8:30 PM</li>
               <li>⏰ Domingos y Festivos: 7:00 AM - 4:00 PM</li>
-              <li className="pt-1 text-emerald-800 font-extrabold">📞 +57 300 123 4567</li>
+              <li className="pt-1 text-emerald-800 font-extrabold">📞 +57 320 788 7306</li>
             </ul>
           </div>
         </div>
