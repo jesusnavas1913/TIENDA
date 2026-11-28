@@ -39,9 +39,6 @@ const LineItemUnitPrice = ({
               })}
             </span>
           </p>
-          {style === "default" && (
-            <span className="text-ui-fg-interactive">-{percentage_diff}%</span>
-          )}
         </>
       )}
       <span

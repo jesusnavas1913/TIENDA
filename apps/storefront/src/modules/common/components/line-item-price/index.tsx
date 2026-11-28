@@ -38,11 +38,6 @@ const LineItemPrice = ({
                 })}
               </span>
             </p>
-            {style === "default" && (
-              <span className="text-ui-fg-interactive">
-                -{getPercentageDiff(originalPrice, currentPrice || 0)}%
-              </span>
-            )}
           </>
         )}
         <span
