@@ -122,11 +122,6 @@ export default async function Footer() {
                   🛒 Mi Carrito de Compras
                 </LocalizedClientLink>
               </li>
-              <li>
-                <LocalizedClientLink className="hover:text-emerald-700 transition-colors" href="/account">
-                  👤 Mi Cuenta de Usuario
-                </LocalizedClientLink>
-              </li>
             </ul>
           </div>
 

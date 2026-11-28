@@ -21,8 +21,7 @@ const SideMenuItems = {
   "🥩 Carnes y Charcutería": "/categories/carnes-y-charcuteria",
   "🧃 Bebidas y Licores": "/categories/bebidas-y-licores",
   "🧼 Aseo y Hogar": "/categories/aseo-y-hogar",
-  "🛍️ Mi Carrito y Factura": "/cart",
-  "👤 Mi Cuenta Mayorista": "/account",
+  "🛍️ Mi Carrito y Pedido": "/cart",
 }
 
 type SideMenuProps = {

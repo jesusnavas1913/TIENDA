@@ -99,11 +99,11 @@ export default function WhatsAppCartButton({
   cart: HttpTypes.StoreCart
   compact?: boolean
 }) {
-  const [showForm, setShowForm] = useState(false)
+  const [showForm, setShowForm] = useState(true)
   const [customerName, setCustomerName] = useState("")
-  const [city, setCity] = useState("Bogotá D.C.")
+  const [city, setCity] = useState("Juan Mina")
   const [address, setAddress] = useState("")
-  const [paymentMethod, setPaymentMethod] = useState("Nequi / Daviplata")
+  const [paymentMethod, setPaymentMethod] = useState("Efectivo Contraentrega")
 
   if (!cart?.items?.length) return null
 
@@ -204,62 +204,65 @@ export default function WhatsAppCartButton({
   }
 
   return (
-    <div className="w-full rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/60 p-4 space-y-3">
+    <div className="w-full rounded-2xl border-2 border-orange-400/60 bg-orange-50/40 p-4 space-y-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-xl">📲</span>
+          <span className="text-xl">🛵</span>
           <div>
             <h4 className="text-sm font-extrabold text-slate-900">
-              Pedido Rápido por WhatsApp Colombia
+              Enviar Pedido por WhatsApp (Sin Registro)
             </h4>
             <p className="text-[11px] text-slate-600">
-              Envía la lista completa de tu carrito con códigos y precios
+              No necesitas crear cuenta • Envío directo al 320 788 7306
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => setShowForm((prev) => !prev)}
-          className="text-xs font-bold text-emerald-800 underline"
+          className="text-xs font-bold text-orange-700 underline"
         >
-          {showForm ? "Ocultar datos" : "+ Agregar dirección"}
+          {showForm ? "Ocultar" : "Datos entrega"}
         </button>
       </div>
 
       {showForm && (
-        <div className="space-y-2 pt-2 border-t border-emerald-200/70 text-xs">
+        <div className="space-y-2 pt-2 border-t border-orange-200/70 text-xs">
           <input
             type="text"
-            placeholder="Tu nombre o nombre del negocio"
+            placeholder="Tu nombre o nombre de tu tienda"
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900"
           />
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select
               value={city}
               onChange={(e) => setCity(e.target.value)}
               className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-slate-900 font-medium"
             >
-              <option value="Bogotá D.C.">Bogotá D.C.</option>
-              <option value="Medellín">Medellín</option>
-              <option value="Cali">Cali</option>
-              <option value="Barranquilla">Barranquilla</option>
-              <option value="Otra Ciudad">Otra Ciudad</option>
+              <option value="Juan Mina">📍 Juan Mina</option>
+              <option value="Cuatro Bocas">📍 Cuatro Bocas</option>
+              <option value="Guaimaral - Paluato">📍 Guaimaral - Paluato</option>
+              <option value="Tubará - Bajo La Habana">📍 Tubará - Bajo La Habana</option>
+              <option value="Playa Tubará">📍 Playa Tubará</option>
+              <option value="Playa Mendoza - Palmarito">📍 Playa Mendoza - Palmarito</option>
+              <option value="Caño Dulce - Puerto Caimán">📍 Caño Dulce - Puerto Caimán</option>
+              <option value="Otra Zona">📍 Otra Zona</option>
             </select>
             <select
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
               className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-slate-900 font-medium"
             >
+              <option value="Efectivo Contraentrega">💵 Efectivo Contraentrega</option>
               <option value="Nequi / Daviplata">📱 Nequi / Daviplata</option>
-              <option value="Efectivo Contraentrega">💵 Contraentrega</option>
-              <option value="Transferencia Bancolombia / PSE">🏦 Bancolombia / PSE</option>
+              <option value="Transferencia Bancolombia">🏦 Bancolombia</option>
             </select>
           </div>
           <input
             type="text"
-            placeholder="Dirección y barrio de entrega..."
+            placeholder="Dirección exacta o referencia de entrega..."
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900"
@@ -271,7 +274,7 @@ export default function WhatsAppCartButton({
         <button
           type="button"
           onClick={handleSendDirect}
-          className="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
+          className="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
         >
           <span>💬</span>
           <span>Enviar Pedido al WhatsApp Ahora</span>
@@ -282,7 +285,7 @@ export default function WhatsAppCartButton({
           className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
         >
           <span>🧾</span>
-          <span>Imprimir Remisión / Factura Proforma (PDF)</span>
+          <span>Imprimir Remisión / Pedido (PDF)</span>
         </button>
       </div>
     </div>

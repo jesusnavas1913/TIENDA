@@ -260,7 +260,7 @@ const CartDropdown = ({
                       size="large"
                       data-testid="go-to-cart-button"
                     >
-                      Ver Carrito Completo / Pagar Online
+                      Ver Carrito y Enviar Pedido
                     </Button>
                   </LocalizedClientLink>
                 </div>

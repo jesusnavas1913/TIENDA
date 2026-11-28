@@ -91,15 +91,6 @@ export default async function Nav() {
 
           <div className="flex items-center gap-x-3 sm:gap-x-4 h-full flex-1 basis-0 justify-end">
             <Search />
-            <div className="hidden small:flex items-center gap-x-2 h-full">
-              <LocalizedClientLink
-                className="text-xs font-bold text-slate-700 hover:text-emerald-700 hover:bg-slate-100 px-3 py-2 rounded-xl transition-all"
-                href="/account"
-                data-testid="nav-account-link"
-              >
-                👤 Mi Cuenta
-              </LocalizedClientLink>
-            </div>
             <Suspense
               fallback={
                 <LocalizedClientLink
