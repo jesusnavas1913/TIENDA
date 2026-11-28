@@ -8,7 +8,7 @@ import QuickSupermarketCatalog from "@modules/home/components/quick-catalog"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Catálogo | Súper Express",
+  title: "Catálogo | Max Ahorro Mayorista",
   description: "Explora todos los productos frescos y de despensa de nuestro autoservicio.",
 }
 

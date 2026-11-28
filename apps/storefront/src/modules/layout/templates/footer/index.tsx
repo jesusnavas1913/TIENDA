@@ -23,10 +23,10 @@ export default async function Footer() {
             <span className="text-xl">🇨🇴</span>
             <div>
               <span className="text-xs font-black text-slate-900 block">
-                SÚPER EXPRESS • CENTRAL MAYORISTA Y AUTOSERVICIO
+                MAX AHORRO MAYORISTA • ¡TU ALIADO!
               </span>
               <span className="text-[11px] text-slate-500">
-                NIT: 901.452.880-9 • Registro Mercantil Colombia
+                Todo para tu hogar o tu negocio • Por Mayor y al Detal
               </span>
             </div>
           </div>
@@ -60,22 +60,25 @@ export default async function Footer() {
           <div className="space-y-3">
             <LocalizedClientLink
               href="/"
-              className="text-xl text-slate-950 hover:text-emerald-700 uppercase font-black flex items-center gap-2"
+              className="text-lg text-slate-950 hover:text-orange-600 uppercase font-black flex items-center gap-2"
             >
-              <span className="bg-emerald-600 text-white px-2.5 py-1 rounded-xl text-base shadow-sm">🛒</span>
-              SÚPER EXPRESS
+              <span className="bg-orange-500 text-white px-2.5 py-1 rounded-xl text-base shadow-sm">🛒</span>
+              <span>
+                <span className="text-orange-600">MAX AHORRO</span>{" "}
+                <span className="text-green-800">MAYORISTA</span>
+              </span>
             </LocalizedClientLink>
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
-              Tu supermercado de confianza en Colombia. Abastecimiento para hogares al detal y suministros institucionales al por mayor con precios directos de distribuidor.
+              ¡Tu aliado! La canasta familiar, abarrotes, bebidas, aseo y más con precios bajos siempre. Todo para tu hogar o tu negocio al por mayor y al detal.
             </p>
             <div className="pt-2">
               <a
-                href="https://wa.me/573207887306?text=Hola%20S%C3%BAper%20Express%20Colombia%2C%20tengo%20una%20consulta"
+                href="https://wa.me/573207887306?text=Hola%20Max%20Ahorro%20Mayorista%2C%20tengo%20una%20consulta"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-black px-3.5 py-2 rounded-xl shadow-sm transition-transform hover:scale-105"
+                className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-400 text-white text-xs font-black px-3.5 py-2 rounded-xl shadow-sm transition-transform hover:scale-105"
               >
-                <span>💬 WhatsApp Atención al Cliente</span>
+                <span>🛵 Domicilios 320 788 7306</span>
               </a>
             </div>
           </div>
@@ -127,23 +130,24 @@ export default async function Footer() {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-y-3 bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200">
-            <span className="text-xs font-black uppercase tracking-wider text-emerald-950 flex items-center gap-1.5">
-              🏢 Sede Principal Oficial
+          <div className="flex flex-col gap-y-3 bg-green-50/80 p-4 rounded-2xl border border-green-200">
+            <span className="text-xs font-black uppercase tracking-wider text-green-950 flex items-center gap-1.5">
+              📍 Zonas de Cobertura
             </span>
-            <ul className="space-y-1.5 text-xs text-slate-700 font-medium">
-              <li className="font-bold text-slate-900">📍 Central Mayorista y Supermercado</li>
-              <li>🚚 Despacho express en 30 minutos</li>
-              <li>⏰ Lunes a Sábado: 6:00 AM - 8:30 PM</li>
-              <li>⏰ Domingos y Festivos: 7:00 AM - 4:00 PM</li>
-              <li className="pt-1 text-emerald-800 font-extrabold">📞 +57 320 788 7306</li>
+            <ul className="space-y-1 text-xs text-slate-700 font-medium">
+              <li className="font-bold text-green-900">🛵 Juan Mina • Cuatro Bocas</li>
+              <li>• Guaimaral - Paluato</li>
+              <li>• Tubará - Bajo La Habana</li>
+              <li>• Playa Tubará • Playa Mendoza</li>
+              <li>• Palmarito • Caño Dulce - Puerto Caimán</li>
+              <li className="pt-1 text-orange-600 font-extrabold">📞 Domicilios: +57 320 788 7306</li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row w-full pt-8 justify-between items-center text-xs text-slate-500 gap-4">
           <Text className="font-medium text-center sm:text-left">
-            © {new Date().getFullYear()} Súper Express Colombia. Todos los derechos reservados.
+            © {new Date().getFullYear()} Max Ahorro Mayorista — ¡Más cerca de ti, siempre!
           </Text>
           <div className="flex items-center gap-4 text-xs font-bold text-slate-600">
             <span>🛡️ Frescura 100% Garantizada</span>

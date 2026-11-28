@@ -19,7 +19,7 @@ export function buildWhatsAppCartUrl(
   const currency = cart?.currency_code || "cop"
 
   const lines: string[] = [
-    "🇨🇴 *NUEVO PEDIDO - SÚPER EXPRESS COLOMBIA*",
+    "🇨🇴 *NUEVO PEDIDO - MAX AHORRO MAYORISTA*",
     "━━━━━━━━━━━━━━━━━━━━━━",
   ]
 
@@ -147,7 +147,7 @@ export default function WhatsAppCartButton({
     win.document.write(`
       <html>
         <head>
-          <title>Remisión / Factura Proforma - Súper Express Colombia</title>
+          <title>Remisión / Factura Proforma - Max Ahorro Mayorista</title>
           <style>
             body { font-family: Arial, sans-serif; padding: 28px; color: #0f172a; }
             .top { display: flex; justify-content: space-between; border-bottom: 3px solid #059669; padding-bottom: 14px; margin-bottom: 18px; }
@@ -162,7 +162,7 @@ export default function WhatsAppCartButton({
         <body>
           <div class="top">
             <div>
-              <h2 style="margin:0;color:#064e3b;">🛒 SÚPER EXPRESS COLOMBIA — MAYOR Y DETAL</h2>
+              <h2 style="margin:0;color:#064e3b;">🛒 MAX AHORRO MAYORISTA — MAYOR Y DETAL</h2>
               <div style="font-size:12px;color:#475569;">NIT: 901.452.880-9 • Remisión / Cotización Oficial • Fecha: ${new Date().toLocaleString("es-CO")}</div>
               <div style="font-size:12px;margin-top:4px;"><strong>Cliente:</strong> ${customerName || "Cliente Mostrador / Web"} | <strong>Ciudad/Sede:</strong> ${city} | <strong>Pago:</strong> ${paymentMethod}</div>
             </div>

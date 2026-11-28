@@ -3,15 +3,26 @@ import React from "react"
 const BRANCHES = [
   {
     city: "Sede Principal",
-    name: "Sede Principal - Central Mayorista y Autoservicio Súper Express",
-    address: "Av. Principal Mayorista # 10-50 (Punto Físico y Despachos)",
+    name: "MAX AHORRO MAYORISTA — ¡Tu aliado!",
+    address: "Todo para tu hogar o tu negocio • Por Mayor y al Detal",
     hours: "Lunes a Sábado: 6:00 AM - 8:30 PM | Domingos y Festivos: 7:00 AM - 4:00 PM",
-    coverage: "Despachos express locales en 30 minutos y envíos mayoristas a todo el país",
+    coverage:
+      "Juan Mina, Cuatro Bocas, Guaimaral - Paluato, Tubará - Bajo La Habana, Playa Tubará, Playa Mendoza - Palmarito, Caño Dulce - Puerto Caimán",
     phone: "+57 320 788 7306",
-    type: "Sede Única Oficial: Central Mayorista y Detal",
+    type: "¡Más cerca de ti, siempre!",
     mapEmbed:
-      "https://www.openstreetmap.org/export/embed.html?bbox=-74.165%2C4.605%2C-74.035%2C4.715&layer=mapnik&marker=4.6533%2C-74.0836",
+      "https://www.openstreetmap.org/export/embed.html?bbox=-75.15%2C10.82%2C-74.80%2C11.02&layer=mapnik&marker=10.90%2C-74.98",
   },
+]
+
+const COVERAGE_ZONES = [
+  "Juan Mina",
+  "Cuatro Bocas",
+  "Guaimaral - Paluato",
+  "Tubará - Bajo La Habana",
+  "Playa Tubará",
+  "Playa Mendoza - Palmarito",
+  "Caño Dulce - Puerto Caimán",
 ]
 
 const StoreLocatorColombia = () => {
@@ -24,15 +35,25 @@ const StoreLocatorColombia = () => {
         {/* Section Header */}
         <div className="flex flex-col small:flex-row small:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2">
-              🏢 Sede Única Oficial Súper Express
+            <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-900 border border-orange-300 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2">
+              📍 Zonas de Cobertura • Max Ahorro Mayorista
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-              Sede Principal y Centro de Distribución
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-green-950">
+              Domicilios Directos a tu Hogar o Negocio
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
-              Visítanos directamente en nuestra <strong>Sede Principal</strong> para compras al por mayor y al detal, o pide en línea con entrega express a tu negocio o domicilio en <strong>30 minutos</strong>.
+              ¡Más cerca de ti, siempre! Atendemos pedidos al <strong>por mayor y al detal</strong> con cobertura directa en:
             </p>
+            <div className="flex flex-wrap gap-2 mt-3">
+              {COVERAGE_ZONES.map((z) => (
+                <span
+                  key={z}
+                  className="bg-green-800 text-amber-300 text-xs font-bold px-3 py-1 rounded-full shadow-sm"
+                >
+                  📍 {z}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Colombian Payment Methods Badge */}
@@ -123,11 +144,11 @@ const StoreLocatorColombia = () => {
                     </a>
                     <a
                       href={`https://wa.me/573207887306?text=${encodeURIComponent(
-                        `Hola Súper Express Colombia, quiero hacer un pedido en la sede de ${branch.city}`
+                        `Hola Max Ahorro Mayorista, quiero hacer un pedido a domicilio`
                       )}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl transition-colors"
+                      className="text-xs font-extrabold bg-orange-500 hover:bg-orange-400 text-white px-3 py-1.5 rounded-xl transition-colors"
                     >
                       💬 Pedir por WhatsApp
                     </a>
@@ -141,13 +162,13 @@ const StoreLocatorColombia = () => {
 
       {/* Floating WhatsApp Order Assistant Button */}
       <a
-        href="https://wa.me/573207887306?text=Hola%20S%C3%BAper%20Express%20Colombia%2C%20quiero%20cotizar%20un%20pedido%20al%20por%20mayor%20%2F%20detal"
+        href="https://wa.me/573207887306?text=Hola%20Max%20Ahorro%20Mayorista%2C%20quiero%20cotizar%20un%20pedido%20al%20por%20mayor%20%2F%20detal"
         target="_blank"
         rel="noreferrer"
-        className="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl border-2 border-white flex items-center gap-2 hover:scale-105 transition-transform"
+        className="fixed bottom-6 right-6 z-50 bg-orange-500 hover:bg-orange-400 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl border-2 border-white flex items-center gap-2 hover:scale-105 transition-transform"
       >
-        <span className="text-lg">💬</span>
-        <span>Atención Colombia (Mayor y Detal)</span>
+        <span className="text-lg">🛵</span>
+        <span>Domicilios 320 788 7306</span>
       </a>
     </section>
   )

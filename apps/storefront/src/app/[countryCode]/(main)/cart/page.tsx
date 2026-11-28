@@ -7,7 +7,7 @@ import { notFound } from "next/navigation"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Mi Carrito | Súper Express Colombia",
+  title: "Mi Carrito | Max Ahorro Mayorista",
   description: "Revisa tu carrito de compra al por mayor y al detal",
 }
 

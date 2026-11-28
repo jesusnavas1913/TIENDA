@@ -138,7 +138,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                         />
                       </div>
                       <Text className="flex justify-between txt-compact-small">
-                        © {new Date().getFullYear()} Súper Express Colombia — Mayor y Detal.
+                        © {new Date().getFullYear()} Max Ahorro Mayorista — Mayor y Detal.
                       </Text>
                     </div>
                   </div>

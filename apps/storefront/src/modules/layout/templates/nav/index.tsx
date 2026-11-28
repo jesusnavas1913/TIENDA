@@ -18,28 +18,28 @@ export default async function Nav() {
 
   return (
     <div className="sticky top-0 inset-x-0 z-50">
-      {/* Executive Top Ticker Strip */}
-      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 text-white text-[11px] sm:text-xs py-1.5 px-4 border-b border-emerald-900/50">
+      {/* Top Ticker Strip - Max Ahorro Mayorista */}
+      <div className="bg-gradient-to-r from-green-950 via-green-900 to-orange-700 text-white text-[11px] sm:text-xs py-1.5 px-4 border-b border-orange-500/40">
         <div className="content-container flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 font-bold text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Sede Principal Abierta
+            <span className="inline-flex items-center gap-1.5 font-extrabold text-amber-300">
+              <span className="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+              TODO PARA TU HOGAR O TU NEGOCIO
             </span>
-            <span className="hidden sm:inline text-slate-400">•</span>
-            <span className="hidden sm:inline text-slate-300 font-medium">
-              🚚 Despacho Express en 30 minutos & Despacho Mayorista Nacional
+            <span className="hidden sm:inline text-green-300">•</span>
+            <span className="hidden sm:inline text-white/90 font-semibold">
+              🛵 Domicilios: Juan Mina, Cuatro Bocas, Tubará y Playas
             </span>
           </div>
-          <div className="flex items-center gap-4 text-slate-300">
+          <div className="flex items-center gap-4 text-white">
             <a
-              href="https://wa.me/573207887306?text=Hola%20S%C3%BAper%20Express%2C%20quisiera%20hacer%20un%20pedido"
+              href="https://wa.me/573207887306?text=Hola%20Max%20Ahorro%20Mayorista%2C%20quisiera%20hacer%20un%20pedido"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-emerald-300 transition-colors font-semibold flex items-center gap-1"
+              className="hover:text-amber-300 transition-colors font-bold flex items-center gap-1"
             >
-              <span>📲 WhatsApp:</span>
-              <span className="text-white font-bold">+57 320 788 7306</span>
+              <span>📲 Domicilios:</span>
+              <span className="text-amber-300 font-black">320 788 7306</span>
             </a>
           </div>
         </div>
@@ -70,15 +70,20 @@ export default async function Nav() {
               className="group flex items-center gap-2.5 py-1 px-2 rounded-xl transition-all"
               data-testid="nav-store-link"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center text-white text-xl shadow-md shadow-emerald-700/25 group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 via-amber-500 to-green-700 flex items-center justify-center text-white text-xl shadow-md shadow-orange-600/25 group-hover:scale-105 transition-transform">
                 🛒
               </div>
               <div className="flex flex-col">
-                <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors leading-none">
-                  SÚPER EXPRESS
-                </span>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-700 mt-0.5">
-                  Mayor y Detal • Colombia
+                <div className="flex items-baseline gap-1 leading-none">
+                  <span className="text-base sm:text-lg font-black tracking-tight text-orange-600">
+                    MAX AHORRO
+                  </span>
+                  <span className="text-base sm:text-lg font-black tracking-tight text-green-800">
+                    MAYORISTA
+                  </span>
+                </div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-green-700 mt-0.5">
+                  ¡Tu aliado! • Por Mayor y al Detal
                 </span>
               </div>
             </LocalizedClientLink>

@@ -18,7 +18,7 @@ const Login = ({ setCurrentView }: Props) => {
       data-testid="login-page"
     >
       <h1 className="text-large-semi uppercase mb-4 font-extrabold text-slate-900">
-        Bienvenido a Súper Express
+        Bienvenido a Max Ahorro Mayorista
       </h1>
       <p className="text-center text-base-regular text-ui-fg-base mb-8">
         Inicia sesión en tu cuenta de Hogar o Cliente Mayorista para gestionar tus pedidos.

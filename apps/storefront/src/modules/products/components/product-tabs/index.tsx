@@ -55,7 +55,7 @@ const ProductInfoTab = ({ product }: ProductTabsProps) => {
           </div>
           <div>
             <span className="font-semibold">Origen / Calidad</span>
-            <p>{product.origin_country || "Colombia (Súper Express)"}</p>
+            <p>{product.origin_country || "Colombia (Max Ahorro Mayorista)"}</p>
           </div>
           <div>
             <span className="font-semibold">Presentación Detal</span>

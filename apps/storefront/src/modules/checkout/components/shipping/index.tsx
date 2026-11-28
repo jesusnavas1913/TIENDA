@@ -226,7 +226,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           checked={showPickupOptions === PICKUP_OPTION_ON}
                         />
                         <span className="text-base-regular">
-                          Recoger mi pedido en Sede Súper Express
+                          Recoger mi pedido en Sede Max Ahorro Mayorista
                         </span>
                       </div>
                       <span className="justify-self-end text-ui-fg-base">
@@ -302,7 +302,7 @@ const Shipping: React.FC<ShippingProps> = ({
             <div className="grid">
               <div className="flex flex-col">
                 <span className="font-medium txt-medium text-ui-fg-base">
-                  Sede Súper Express
+                  Sede Max Ahorro Mayorista
                 </span>
                 <span className="mb-4 text-ui-fg-muted txt-medium">
                   Selecciona una sede cercana para recoger tu pedido

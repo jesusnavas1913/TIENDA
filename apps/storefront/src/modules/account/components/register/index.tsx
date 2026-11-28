@@ -24,7 +24,7 @@ const Register = ({ setCurrentView }: Props) => {
         Registro Cliente / Mayorista
       </h1>
       <p className="text-center text-base-regular text-ui-fg-base mb-4">
-        Crea tu cuenta en Súper Express Colombia para comprar al detal o por cajas mayoristas.
+        Crea tu cuenta en Max Ahorro Mayorista para comprar al detal o por cajas mayoristas.
       </p>
       {message?.state === "verification_required" && (
         <div
@@ -81,7 +81,7 @@ const Register = ({ setCurrentView }: Props) => {
         />
         <span className="text-center text-ui-fg-base text-small-regular mt-6">
           Al crear tu cuenta aceptas las políticas de tratamiento de datos de{" "}
-          <strong>Súper Express Colombia</strong>.
+          <strong>Max Ahorro Mayorista</strong>.
         </span>
         <SubmitButton className="w-full mt-6" data-testid="register-button">
           Crear Cuenta Ahora

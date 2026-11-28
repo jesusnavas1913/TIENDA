@@ -16,7 +16,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
   try {
     const productCategory = await getCategoryByHandle(params.category)
-    const title = (productCategory?.name || "Pasillo") + " | Súper Express Colombia"
+    const title = (productCategory?.name || "Pasillo") + " | Max Ahorro Mayorista"
     return {
       title,
       description:
@@ -24,7 +24,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         `Compra ${productCategory?.name || "productos"} al detal y al por mayor en Pesos Colombianos (COP).`,
     }
   } catch {
-    return { title: "Pasillo | Súper Express Colombia" }
+    return { title: "Pasillo | Max Ahorro Mayorista" }
   }
 }
 

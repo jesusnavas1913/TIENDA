@@ -164,3 +164,4 @@ Extrae cada producto de la factura en formato JSON con la clave "products" conte
     return res.status(500).json({ success: false, message: err?.message })
   }
 }
+

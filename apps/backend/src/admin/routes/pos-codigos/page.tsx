@@ -797,7 +797,7 @@ const POSBarcodeManagerPage = () => {
 
     win.document.write(`
       <html>
-        <head><title>Etiquetas de Góndola - Súper Express</title></head>
+        <head><title>Etiquetas de Góndola - Max Ahorro Mayorista</title></head>
         <body style="padding: 16px; background: #f8fafc;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; background: #064e3b; color: white; padding: 12px; border-radius: 8px;">
             <strong>ETIQUETAS DE GÓNDOLA (PRECIO DETAL, MAYOR Y PUM)</strong>
@@ -818,7 +818,7 @@ const POSBarcodeManagerPage = () => {
           <div className="flex items-center gap-2">
             <span className="text-2xl">🏪</span>
             <Heading level="h1" className="text-xl font-black text-ui-fg-base tracking-tight">
-              Súper Express • Panel de Gestión Inteligente
+              Max Ahorro Mayorista • Panel de Gestión Inteligente
             </Heading>
             <Badge color="green" className="text-xs font-bold">
               En Vivo

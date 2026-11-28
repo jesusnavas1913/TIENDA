@@ -30,7 +30,7 @@ export default function CheckoutLayout({
             data-testid="store-link"
           >
             <span className="bg-emerald-600 text-white px-2 py-0.5 rounded-lg text-sm">🛒</span>
-            SÚPER EXPRESS COLOMBIA
+            MAX AHORRO MAYORISTA
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>

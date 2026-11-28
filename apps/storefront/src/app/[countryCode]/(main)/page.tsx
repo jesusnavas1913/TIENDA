@@ -21,7 +21,7 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "Súper Express Colombia | Supermercado Online Al Detal y Al por Mayor (COP)",
+    title: "Max Ahorro Mayorista | Supermercado Online Al Detal y Al por Mayor (COP)",
     description:
       "Compra tu mercado por unidad al detal o por caja y bulto mayorista en Pesos Colombianos (COP) con entrega en 30 minutos.",
     alternates: {

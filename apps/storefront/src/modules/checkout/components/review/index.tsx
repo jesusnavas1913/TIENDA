@@ -40,7 +40,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
               <Text className="txt-medium-plus text-emerald-950 mb-1">
-                Al hacer clic en <strong>Confirmar Pedido Ahora ($ COP)</strong>, confirmas que los productos (Al Detal o Al por Mayor) y los datos de entrega en Colombia son correctos, aceptando los Términos de Venta y Política de Garantía de Frescura de Súper Express.
+                Al hacer clic en <strong>Confirmar Pedido Ahora ($ COP)</strong>, confirmas que los productos (Al Detal o Al por Mayor) y los datos de entrega en Colombia son correctos, aceptando los Términos de Venta y Política de Garantía de Frescura de Max Ahorro Mayorista.
               </Text>
             </div>
           </div>

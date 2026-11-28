@@ -28,7 +28,7 @@ export default async function OrderCompletedTemplate({
             level="h1"
             className="flex flex-col gap-y-2 text-emerald-950 font-black text-3xl mb-4"
           >
-            <span>🎉 ¡Muchas gracias por tu compra en Súper Express!</span>
+            <span>🎉 ¡Muchas gracias por tu compra en Max Ahorro Mayorista!</span>
             <span className="text-xl font-bold text-emerald-700">
               Tu pedido Mayorista / Al Detal ha sido registrado con éxito.
             </span>
