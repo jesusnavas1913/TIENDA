@@ -197,15 +197,13 @@ export default function ProductActions({
             <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-900">
               {isMayorSelected ? (
                 <span>
-                  📦 <strong>Mayorista Tiendas (x {mayorUnits} uds)</strong> •
-                  Sale a{" "}
-                  <strong>$ {pumUnitCop.toLocaleString("es-CO")} COP</strong>{" "}
-                  por unidad
+                  📦 <strong>Mayorista Tiendas</strong> • Precio especial para
+                  tiendas y negocios sin mínimo de compra
                 </span>
               ) : (
                 <span>
-                  🛍️ <strong>Detal Personas (Unidad)</strong> • También
-                  disponible precio Mayorista Tiendas desde 6+ uds o paca ({mayorUnits} uds)
+                  🛍️ <strong>Detal Personas</strong> • También disponible con
+                  precio Mayorista Tiendas
                 </span>
               )}
             </div>

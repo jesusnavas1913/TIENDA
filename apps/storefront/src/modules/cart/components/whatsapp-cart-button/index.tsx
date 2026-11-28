@@ -49,8 +49,7 @@ export function buildWhatsAppCartUrl(
   items.forEach((item, idx) => {
     const isMayor =
       item.variant?.title?.toLowerCase().includes("mayor") ||
-      item.variant?.sku?.toUpperCase().startsWith("MAYOR") ||
-      item.quantity >= 6
+      item.variant?.sku?.toUpperCase().startsWith("MAYOR")
     const modeTag = isMayor ? "📦 [MAYORISTA TIENDAS]" : "🛍️ [DETAL PERSONAS]"
     const skuOrBarcode =
       item.variant?.barcode || item.variant?.sku || "EAN-770"
@@ -128,8 +127,7 @@ export default function WhatsAppCartButton({
       .map((item, idx) => {
         const isMayor =
           item.variant?.title?.toLowerCase().includes("mayor") ||
-          item.variant?.sku?.toUpperCase().startsWith("MAYOR") ||
-          item.quantity >= 6
+          item.variant?.sku?.toUpperCase().startsWith("MAYOR")
         const modeTag = isMayor ? "MAYORISTA TIENDAS" : "DETAL PERSONAS"
         const bc = item.variant?.barcode || item.variant?.sku || "770"
         const unitPrice = item.unit_price || 0

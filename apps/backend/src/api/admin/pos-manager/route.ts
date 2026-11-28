@@ -346,36 +346,17 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           : cleanUpdateBc
       }
       if (!Number.isNaN(priceCop) && priceCop > 0) {
-        const unitsForTier = Math.max(1, Number(updatedMeta.mayor_units || 10))
-        const validMayor = Number(mayorPriceCop) > 0 ? Number(mayorPriceCop) : priceCop * unitsForTier
-        const unitMayorCop = Math.round(validMayor / unitsForTier)
-
-        if (!isMayor && unitMayorCop > 0 && unitMayorCop < priceCop) {
-          variantUpdate.prices = [
-            { amount: priceCop, currency_code: "cop", min_quantity: 1, max_quantity: 5 },
-            { amount: unitMayorCop, currency_code: "cop", min_quantity: 6 },
-            {
-              amount: Math.max(1, Math.round(priceCop / 4200)),
-              currency_code: "eur",
-            },
-            {
-              amount: Math.max(1, Math.round(priceCop / 3900)),
-              currency_code: "usd",
-            },
-          ]
-        } else {
-          variantUpdate.prices = [
-            { amount: priceCop, currency_code: "cop" },
-            {
-              amount: Math.max(1, Math.round(priceCop / 4200)),
-              currency_code: "eur",
-            },
-            {
-              amount: Math.max(1, Math.round(priceCop / 3900)),
-              currency_code: "usd",
-            },
-          ]
-        }
+        variantUpdate.prices = [
+          { amount: priceCop, currency_code: "cop" },
+          {
+            amount: Math.max(1, Math.round(priceCop / 4200)),
+            currency_code: "eur",
+          },
+          {
+            amount: Math.max(1, Math.round(priceCop / 3900)),
+            currency_code: "usd",
+          },
+        ]
       }
 
       if (Object.keys(variantUpdate).length > 0) {
@@ -430,7 +411,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const baseCostNum = Number(costCop) || 5000
   const dMarginNum = Number(detalMarginPct ?? 20)
   const mMarginNum = Number(mayorMarginPct ?? 15)
-  const mUnitsNum = Math.max(1, Number(mayorUnits ?? 10))
+  const mUnitsNum = 1
   const discNum = Number(discountPct ?? 0)
 
   const detalCopNum =
@@ -440,7 +421,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const mayorCopNum =
     Number(mayorPriceCop) > 0
       ? Number(mayorPriceCop)
-      : calcIndustrialPrice(baseCostNum * mUnitsNum, mMarginNum, discNum)
+      : calcIndustrialPrice(baseCostNum, mMarginNum, discNum)
 
   const finalImg =
     String(imageUrl || "").trim() ||
@@ -491,8 +472,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
                 Modalidad: "Al Detal (Unidad)",
               },
               prices: [
-                { amount: detalCopNum, currency_code: "cop", min_quantity: 1, max_quantity: 5 },
-                { amount: Math.round(mayorCopNum / mUnitsNum), currency_code: "cop", min_quantity: 6 },
+                { amount: detalCopNum, currency_code: "cop" },
                 {
                   amount: Math.max(1, Math.round(detalCopNum / 4200)),
                   currency_code: "eur",

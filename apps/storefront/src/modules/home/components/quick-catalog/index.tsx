@@ -168,11 +168,9 @@ export default function QuickSupermarketCatalog({
     }
 
     const detalPrice = getCop(detalVar, 3000)
-    const mayorPrice = getCop(mayorVar, 30000)
+    const mayorPrice = getCop(mayorVar, 2800)
     const meta = (product.metadata || {}) as any
-    const mayorUnits = Math.max(1, Number(meta.mayor_units || 10))
-    const pumMayor = Math.round(mayorPrice / mayorUnits)
-    const ahorroUnidad = Math.max(0, detalPrice - pumMayor)
+    const ahorroUnidad = Math.max(0, detalPrice - mayorPrice)
 
     return {
       detalVar,
@@ -180,12 +178,10 @@ export default function QuickSupermarketCatalog({
       detalPrice,
       mayorPrice,
       detalLabel: meta.detal_label || "Unidad",
-      mayorLabel: meta.mayor_label || `Empaque x ${mayorUnits}`,
-      mayorUnits,
-      pumMayor,
+      mayorLabel: "Precio Mayorista Tienda",
       ahorroUnidad,
       activePrice: saleMode === "mayor" ? mayorPrice : detalPrice,
-      activeLabel: saleMode === "mayor" ? meta.mayor_label || `Empaque x ${mayorUnits}` : meta.detal_label || "Unidad",
+      activeLabel: saleMode === "mayor" ? "Precio Mayorista Tienda" : meta.detal_label || "Unidad",
       activeVariant: saleMode === "mayor" ? mayorVar : detalVar,
     }
   }
@@ -354,13 +350,6 @@ export default function QuickSupermarketCatalog({
           {filteredProducts.map((p) => {
             const pricing = getProductPricing(p)
             const qty = quantities[p.id] || 1
-            const isAutoMayor = saleMode === "detal" && qty >= 6
-            const effectiveUnitPrice =
-              saleMode === "mayor"
-                ? pricing.mayorPrice
-                : isAutoMayor
-                ? pricing.pumMayor
-                : pricing.detalPrice
             const isAdding = addingId === p.id
             const isAdded = addedId === p.id
 
@@ -368,8 +357,8 @@ export default function QuickSupermarketCatalog({
               <div
                 key={p.id}
                 className={`bg-white rounded-2xl border transition-all p-3 sm:p-4 flex flex-col justify-between ${
-                  isAutoMayor
-                    ? "border-amber-400 shadow-md ring-1 ring-amber-300/50"
+                  saleMode === "mayor"
+                    ? "border-amber-300 hover:border-amber-400 hover:shadow-md"
                     : "border-slate-200 hover:border-slate-300 hover:shadow-md"
                 }`}
               >
@@ -386,11 +375,7 @@ export default function QuickSupermarketCatalog({
                       />
                       {saleMode === "mayor" ? (
                         <span className="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
-                          📦 MAYORISTA TIENDAS ({pricing.mayorUnits} uds)
-                        </span>
-                      ) : isAutoMayor ? (
-                        <span className="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
-                          🎉 MAYORISTA TIENDAS (6+ uds)
+                          📦 MAYORISTA TIENDAS
                         </span>
                       ) : (
                         <span className="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
@@ -417,22 +402,12 @@ export default function QuickSupermarketCatalog({
                   <div className="flex items-baseline justify-between gap-1 mb-2">
                     <div>
                       <div className="font-mono text-base sm:text-lg font-black text-slate-900 leading-tight">
-                        $ {effectiveUnitPrice.toLocaleString("es-CO")}
+                        $ {pricing.activePrice.toLocaleString("es-CO")}
                         <span className="text-[10px] font-normal text-slate-400 ml-1">COP</span>
                       </div>
                       {saleMode === "mayor" && pricing.ahorroUnidad > 0 && (
                         <div className="text-[10px] text-emerald-700 font-bold">
-                          ${pricing.pumMayor.toLocaleString("es-CO")}/ud • Ahorras ${pricing.ahorroUnidad.toLocaleString("es-CO")}
-                        </div>
-                      )}
-                      {saleMode === "detal" && isAutoMayor && pricing.ahorroUnidad > 0 && (
-                        <div className="text-[10px] text-amber-700 font-extrabold">
-                          ¡Precio Mayorista Tiendas activo! Ahorras ${((pricing.detalPrice - pricing.pumMayor) * qty).toLocaleString("es-CO")}
-                        </div>
-                      )}
-                      {saleMode === "detal" && !isAutoMayor && pricing.pumMayor < pricing.detalPrice && (
-                        <div className="text-[10px] text-slate-500 font-semibold">
-                          Tiendas (6+ uds): <span className="text-blue-700 font-bold">$ {pricing.pumMayor.toLocaleString("es-CO")}/ud</span>
+                          Ahorras ${pricing.ahorroUnidad.toLocaleString("es-CO")} por unidad
                         </div>
                       )}
                     </div>

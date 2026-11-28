@@ -85,6 +85,13 @@ const POSBarcodeManagerPage = () => {
   const [newImageUrl, setNewImageUrl] = useState<string>("")
   const [creatingManual, setCreatingManual] = useState<boolean>(false)
 
+  // Modal state to edit Name, Pasillo, and Photo of any existing product
+  const [editingProduct, setEditingProduct] = useState<any | null>(null)
+  const [editTitle, setEditTitle] = useState<string>("")
+  const [editCategoryId, setEditCategoryId] = useState<string>("")
+  const [editImageUrl, setEditImageUrl] = useState<string>("")
+  const [savingEditModal, setSavingEditModal] = useState<boolean>(false)
+
   // IA / OCR states
   const [iaImagePreview, setIaImagePreview] = useState<string | null>(null)
   const [iaInvoiceText, setIaInvoiceText] = useState<string>("")
@@ -660,9 +667,7 @@ const POSBarcodeManagerPage = () => {
     const dPct = newDetalPctStr !== "" && !Number.isNaN(Number(newDetalPctStr)) ? Number(newDetalPctStr) : 20
     const mPct = newMayorPctStr !== "" && !Number.isNaN(Number(newMayorPctStr)) ? Number(newMayorPctStr) : 15
     const finalDetal = detalPrice > 0 ? detalPrice : calcIndustrialPrice(cost, dPct)
-    const units = Math.max(1, Number(newMayorUnitsStr) || 12)
-    const unitMayor = Number(newMayorUnitPriceStr) > 0 ? Number(newMayorUnitPriceStr) : calcIndustrialPrice(cost, mPct)
-    const finalMayorPack = Math.round(unitMayor * units)
+    const finalMayor = Number(newMayorUnitPriceStr) > 0 ? Number(newMayorUnitPriceStr) : calcIndustrialPrice(cost, mPct)
 
     const detected = detectPasillo(title)
     const chosenCatId = newCategoryId || detected.id || categories[0]?.id
@@ -686,23 +691,22 @@ const POSBarcodeManagerPage = () => {
           costCop: cost,
           detalMarginPct: dPct,
           mayorMarginPct: mPct,
-          mayorUnits: units,
+          mayorUnits: 1,
           detalLabel: "Unidad",
-          mayorLabel: `Empaque x ${units} uds`,
+          mayorLabel: "Precio Mayorista Tienda",
           detalPriceCop: finalDetal,
-          mayorPriceCop: finalMayorPack,
+          mayorPriceCop: finalMayor,
           imageUrl: finalImg,
         }),
       })
       if (!res.ok) throw new Error()
-      toast.success(`✅ "${title}" agregado a la tienda (${formatCop(finalDetal)} Detal / ${formatCop(unitMayor)} Mayor 6+)`)
+      toast.success(`✅ "${title}" agregado (${formatCop(finalDetal)} Detal / ${formatCop(finalMayor)} Mayorista Tiendas)`)
       setNewTitle("")
       setNewCostStr("")
       setNewDetalPctStr("20")
       setNewDetalPriceStr("")
       setNewMayorPctStr("15")
       setNewMayorUnitPriceStr("")
-      setNewMayorUnitsStr("12")
       setNewImageUrl("")
       await loadData()
     } catch {
@@ -712,11 +716,63 @@ const POSBarcodeManagerPage = () => {
     }
   }
 
+  // Open Edit Name/Pasillo/Photo Modal
+  const openEditDetailsModal = (p: any) => {
+    const matchedCat = categories.find((c) => c.name === p.categoryName)
+    setEditingProduct(p)
+    setEditTitle(p.title || "")
+    setEditCategoryId(matchedCat?.id || categories[0]?.id || "")
+    setEditImageUrl(p.imageUrl || "")
+  }
+
+  const handleEditImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setEditImageUrl(reader.result)
+        toast.success("📷 Nueva foto lista")
+      }
+    }
+    reader.readAsDataURL(file)
+  }
+
+  const handleSaveEditDetails = async () => {
+    if (!editingProduct) return
+    if (!editTitle.trim()) {
+      toast.error("El nombre no puede estar vacío")
+      return
+    }
+    setSavingEditModal(true)
+    try {
+      const res = await fetch("/admin/pos-manager", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "update",
+          productId: editingProduct.id,
+          title: editTitle.trim(),
+          categoryId: editCategoryId || undefined,
+          imageUrl: editImageUrl.trim() || undefined,
+        }),
+      })
+      if (!res.ok) throw new Error()
+      toast.success(`✅ Producto "${editTitle.trim()}" actualizado`)
+      setEditingProduct(null)
+      await loadData()
+    } catch {
+      toast.error("No se pudo actualizar el producto")
+    } finally {
+      setSavingEditModal(false)
+    }
+  }
+
   // Bidirectional Price <-> Percentage Row Editor (string-backed so Backspace never sticks a "0")
   const getRowEditState = (item: any) => {
     const existing = rowEdits[item.id]
     if (existing) return existing
-    const unitMayor = Math.round(item.mayorPrice / Math.max(1, item.mayorUnits))
     return {
       costCop: item.costCop,
       costStr: String(item.costCop),
@@ -727,8 +783,8 @@ const POSBarcodeManagerPage = () => {
       mayorPct: item.mayorPct,
       mayorPctStr: String(item.mayorPct),
       mayorPrice: item.mayorPrice,
-      mayorUnitPriceStr: String(unitMayor),
-      mayorUnits: item.mayorUnits,
+      mayorUnitPriceStr: String(item.mayorPrice),
+      mayorUnits: 1,
     }
   }
 
@@ -750,9 +806,8 @@ const POSBarcodeManagerPage = () => {
         next.costCop = num
         next.detalPrice = calcIndustrialPrice(num, next.detalPct)
         next.detalPriceStr = String(next.detalPrice)
-        const unitM = calcIndustrialPrice(num, next.mayorPct)
-        next.mayorPrice = Math.round(unitM * Math.max(1, next.mayorUnits))
-        next.mayorUnitPriceStr = String(unitM)
+        next.mayorPrice = calcIndustrialPrice(num, next.mayorPct)
+        next.mayorUnitPriceStr = String(next.mayorPrice)
       }
     } else if (field === "detalPct") {
       next.detalPctStr = clean
@@ -777,15 +832,14 @@ const POSBarcodeManagerPage = () => {
       if (hasValidNum) {
         next.mayorPct = num
         if (next.costCop > 0) {
-          const unitM = calcIndustrialPrice(next.costCop, num)
-          next.mayorUnitPriceStr = String(unitM)
-          next.mayorPrice = Math.round(unitM * Math.max(1, next.mayorUnits))
+          next.mayorPrice = calcIndustrialPrice(next.costCop, num)
+          next.mayorUnitPriceStr = String(next.mayorPrice)
         }
       }
     } else if (field === "mayorUnitPrice") {
       next.mayorUnitPriceStr = clean
       if (hasValidNum && num > 0) {
-        next.mayorPrice = Math.round(num * Math.max(1, next.mayorUnits))
+        next.mayorPrice = num
         if (next.costCop > 0) {
           next.mayorPct = calcIndustrialMarginFromPrice(next.costCop, num)
           next.mayorPctStr = String(next.mayorPct)
@@ -870,9 +924,8 @@ const POSBarcodeManagerPage = () => {
   const handleSaveCatalogItemMargin = async (item: any, detalPct: number, mayorPct: number) => {
     setSavingId(item.id)
     const curCost = rowEdits[item.id]?.costCop ?? item.costCop
-    const curUnits = rowEdits[item.id]?.mayorUnits ?? item.mayorUnits
     const newDetalPrice = calcIndustrialPrice(curCost, detalPct)
-    const newMayorPrice = calcIndustrialPrice(curCost * curUnits, mayorPct)
+    const newMayorPrice = calcIndustrialPrice(curCost, mayorPct)
 
     try {
       const res = await fetch("/admin/pos-manager", {
@@ -885,7 +938,7 @@ const POSBarcodeManagerPage = () => {
           costCop: curCost,
           detalMarginPct: detalPct,
           mayorMarginPct: mayorPct,
-          mayorUnits: curUnits,
+          mayorUnits: 1,
           detalPriceCop: newDetalPrice,
           mayorPriceCop: newMayorPrice,
         }),
@@ -1483,7 +1536,7 @@ const POSBarcodeManagerPage = () => {
 
                 <div className="md:col-span-4">
                   <label className="text-[11px] font-bold text-emerald-800 block mb-1">
-                    Detal Personas (1-5 uds): % ↔ $ COP
+                    Detal Personas: % ↔ $ COP
                   </label>
                   <div className="flex items-center gap-1.5">
                     <div className="w-16">
@@ -1512,9 +1565,9 @@ const POSBarcodeManagerPage = () => {
                   </div>
                 </div>
 
-                <div className="md:col-span-4">
+                <div className="md:col-span-5">
                   <label className="text-[11px] font-bold text-blue-800 block mb-1">
-                    Mayorista Tiendas (6+ uds): % ↔ $ / ud
+                    Mayorista Tiendas (sin mínimo): % ↔ $ COP
                   </label>
                   <div className="flex items-center gap-1.5">
                     <div className="w-16">
@@ -1541,21 +1594,6 @@ const POSBarcodeManagerPage = () => {
                       />
                     </div>
                   </div>
-                </div>
-
-                <div className="md:col-span-1">
-                  <label className="text-[11px] font-bold text-ui-fg-muted block mb-1">
-                    Uds/Paca
-                  </label>
-                  <Input
-                    type="text"
-                    inputMode="numeric"
-                    size="small"
-                    placeholder="12"
-                    value={newMayorUnitsStr}
-                    onChange={(e) => setNewMayorUnitsStr(cleanDigits(e.target.value))}
-                    className="font-mono"
-                  />
                 </div>
 
                 <div className="md:col-span-3 flex items-end">
@@ -1697,8 +1735,8 @@ const POSBarcodeManagerPage = () => {
                 <Table.Row className="bg-ui-bg-subtle">
                   <Table.HeaderCell>Producto & Pasillo</Table.HeaderCell>
                   <Table.HeaderCell>Costo Base ($ COP)</Table.HeaderCell>
-                  <Table.HeaderCell>Detal (1-5 uds): % ↔ $</Table.HeaderCell>
-                  <Table.HeaderCell>Mayor (6+ uds / Paca): % ↔ $</Table.HeaderCell>
+                  <Table.HeaderCell>Detal Personas: % ↔ $</Table.HeaderCell>
+                  <Table.HeaderCell>Mayorista Tiendas: % ↔ $</Table.HeaderCell>
                   <Table.HeaderCell className="text-right">Acciones</Table.HeaderCell>
                 </Table.Row>
               </Table.Header>
@@ -1779,11 +1817,11 @@ const POSBarcodeManagerPage = () => {
                         </div>
                       </Table.Cell>
 
-                      {/* MAYOR BIDIRECCIONAL: % <-> $ (UNIDAD 6+ Y PACA) SIN 0 PEGADO */}
+                      {/* MAYORISTA TIENDAS BIDIRECCIONAL: % <-> $ SIN MÍNIMOS */}
                       <Table.Cell>
                         <div className="flex flex-col gap-1">
                           <div className="flex items-center gap-1.5">
-                            <div className="w-16" title="Porcentaje Mayorista (%) - Cambia y calcula precios">
+                            <div className="w-16" title="Porcentaje Mayorista Tiendas (%)">
                               <Input
                                 type="text"
                                 inputMode="numeric"
@@ -1795,7 +1833,7 @@ const POSBarcodeManagerPage = () => {
                             </div>
                             <span className="text-xs font-bold text-blue-700">%</span>
                             <span className="text-xs text-ui-fg-muted">↔</span>
-                            <div className="w-24" title="Precio unitario desde 6 uds ($ COP)">
+                            <div className="w-24" title="Precio Mayorista Tiendas ($ COP)">
                               <Input
                                 type="text"
                                 inputMode="numeric"
@@ -1805,11 +1843,10 @@ const POSBarcodeManagerPage = () => {
                                 className="font-mono text-xs font-black text-blue-800"
                               />
                             </div>
-                            <span className="text-[10px] font-bold text-blue-700 whitespace-nowrap">/ ud (6+)</span>
                           </div>
-                          <div className="flex items-center gap-2 text-[10px] text-ui-fg-muted">
-                            <span>Paca x{cur.mayorUnits}: <b>{formatCop(cur.mayorPrice)}</b></span>
-                          </div>
+                          <span className="text-[10px] text-ui-fg-muted">
+                            Ganancia tienda: {formatCop(cur.mayorPrice - cur.costCop)}
+                          </span>
                         </div>
                       </Table.Cell>
 
@@ -1829,9 +1866,17 @@ const POSBarcodeManagerPage = () => {
                           )}
                           <button
                             type="button"
+                            onClick={() => openEditDetailsModal(p)}
+                            className="px-2 py-1 text-[10px] font-bold rounded bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300"
+                            title="Editar nombre, pasillo o foto"
+                          >
+                            ✏️ Editar
+                          </button>
+                          <button
+                            type="button"
                             onClick={() => handleSaveCatalogItemMargin(p, 20, 15)}
                             className="px-2 py-1 text-[10px] font-bold rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200"
-                            title="Restablecer 20% Detal y 15% Mayor"
+                            title="Restablecer 20% Detal y 15% Mayorista Tiendas"
                           >
                             20/15%
                           </button>
@@ -1904,6 +1949,102 @@ const POSBarcodeManagerPage = () => {
                 onClick={handleExportCsv}
               >
                 📥 Descargar Excel (.CSV)
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* MODAL EDITAR NOMBRE, PASILLO Y FOTO */}
+      {editingProduct && (
+        <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+          <div className="bg-ui-bg-base border rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
+            <div className="flex items-center justify-between border-b pb-3">
+              <Heading level="h2" className="text-base font-black">
+                ✏️ Editar Producto
+              </Heading>
+              <button
+                type="button"
+                onClick={() => setEditingProduct(null)}
+                className="text-xs font-bold text-ui-fg-muted hover:text-ui-fg-base"
+              >
+                ✕ Cerrar
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <div>
+                <label className="text-xs font-bold text-ui-fg-muted block mb-1">
+                  Nombre del producto
+                </label>
+                <Input
+                  size="small"
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-ui-fg-muted block mb-1">
+                  Pasillo / Categoría
+                </label>
+                <select
+                  value={editCategoryId}
+                  onChange={(e) => setEditCategoryId(e.target.value)}
+                  className="w-full h-8 px-2.5 rounded-lg border bg-ui-bg-field text-xs text-ui-fg-base"
+                >
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-ui-fg-muted block mb-1">
+                  Foto del producto
+                </label>
+                <div className="flex items-center gap-3 mb-2">
+                  {editImageUrl && (
+                    <img
+                      src={editImageUrl}
+                      alt={editTitle}
+                      className="w-14 h-14 object-cover rounded-xl border"
+                    />
+                  )}
+                  <label className="flex-1 h-10 px-3 rounded-lg border border-dashed border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50 cursor-pointer flex items-center justify-center text-xs font-bold text-emerald-800">
+                    📷 Subir nueva foto desde equipo/celular
+                    <input type="file" accept="image/*" className="hidden" onChange={handleEditImageFile} />
+                  </label>
+                </div>
+                <Input
+                  size="small"
+                  placeholder="O pega enlace URL de la foto..."
+                  value={editImageUrl}
+                  onChange={(e) => setEditImageUrl(e.target.value)}
+                  className="text-xs"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-3 border-t">
+              <Button
+                size="small"
+                variant="secondary"
+                type="button"
+                onClick={() => setEditingProduct(null)}
+              >
+                Cancelar
+              </Button>
+              <Button
+                size="small"
+                variant="primary"
+                type="button"
+                isLoading={savingEditModal}
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                onClick={handleSaveEditDetails}
+              >
+                💾 Guardar Cambios
               </Button>
             </div>
           </div>
