@@ -224,7 +224,7 @@ const Search = () => {
                         <span>
                           {addedId === detalKey
                             ? "✓ Agregado"
-                            : "🛍️ + Al Detal"}
+                            : "🛍️ + Detal Personas"}
                         </span>
                         <span className="text-[10px] font-normal opacity-95">
                           {formatCOP(info.detalCop)}
@@ -243,7 +243,7 @@ const Search = () => {
                           <span>
                             {addedId === mayorKey
                               ? "✓ Agregado"
-                              : "📦 + Por Mayor"}
+                              : "📦 + Mayorista Tiendas"}
                           </span>
                           <span className="text-[10px] font-semibold">
                             {formatCOP(info.mayorCop)}

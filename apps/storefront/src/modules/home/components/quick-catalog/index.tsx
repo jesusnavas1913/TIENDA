@@ -245,7 +245,7 @@ export default function QuickSupermarketCatalog({
           )}
         </div>
 
-        {/* Switch Limpio Detal / Mayor */}
+        {/* Switch Limpio Detal (Personas) / Mayorista (Tiendas) */}
         <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-bold w-full sm:w-auto justify-center">
           <button
             type="button"
@@ -256,8 +256,8 @@ export default function QuickSupermarketCatalog({
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            <span>🛍️ Al Detal</span>
-            <span className="text-[10px] text-slate-400 font-normal">(Unidad)</span>
+            <span>🛍️ Detal</span>
+            <span className="text-[10px] text-slate-500 font-semibold">(Personas)</span>
           </button>
           <button
             type="button"
@@ -268,8 +268,8 @@ export default function QuickSupermarketCatalog({
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            <span>📦 Al por Mayor</span>
-            <span className="text-[10px] text-amber-900 font-semibold">(-15%)</span>
+            <span>📦 Mayorista</span>
+            <span className="text-[10px] text-amber-950 font-semibold">(Tiendas)</span>
           </button>
         </div>
       </div>
@@ -328,7 +328,7 @@ export default function QuickSupermarketCatalog({
           Mostrando <b>{filteredProducts.length} productos</b> disponibles en Sede Principal
         </span>
         <span className="text-[11px] text-slate-400">
-          Modalidad activa: <b>{saleMode === "mayor" ? "Por Mayor (Caja / Bulto)" : "Al Detal (Unidad)"}</b>
+          Modalidad activa: <b>{saleMode === "mayor" ? "Mayorista — Tiendas y Negocios" : "Detal — Personas y Hogares"}</b>
         </span>
       </div>
 
@@ -386,15 +386,15 @@ export default function QuickSupermarketCatalog({
                       />
                       {saleMode === "mayor" ? (
                         <span className="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
-                          📦 MAYOR ({pricing.mayorUnits} uds)
+                          📦 MAYORISTA TIENDAS ({pricing.mayorUnits} uds)
                         </span>
                       ) : isAutoMayor ? (
                         <span className="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
-                          🎉 MAYORISTA (6+ uds)
+                          🎉 MAYORISTA TIENDAS (6+ uds)
                         </span>
                       ) : (
                         <span className="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
-                          🛍️ DETAL
+                          🛍️ DETAL PERSONAS
                         </span>
                       )}
                     </div>
@@ -427,12 +427,12 @@ export default function QuickSupermarketCatalog({
                       )}
                       {saleMode === "detal" && isAutoMayor && pricing.ahorroUnidad > 0 && (
                         <div className="text-[10px] text-amber-700 font-extrabold">
-                          ¡15% Mayor activo! Ahorras ${((pricing.detalPrice - pricing.pumMayor) * qty).toLocaleString("es-CO")}
+                          ¡Precio Mayorista Tiendas activo! Ahorras ${((pricing.detalPrice - pricing.pumMayor) * qty).toLocaleString("es-CO")}
                         </div>
                       )}
                       {saleMode === "detal" && !isAutoMayor && pricing.pumMayor < pricing.detalPrice && (
                         <div className="text-[10px] text-slate-500 font-semibold">
-                          6+ uds: <span className="text-blue-700 font-bold">$ {pricing.pumMayor.toLocaleString("es-CO")}/ud</span>
+                          Tiendas (6+ uds): <span className="text-blue-700 font-bold">$ {pricing.pumMayor.toLocaleString("es-CO")}/ud</span>
                         </div>
                       )}
                     </div>

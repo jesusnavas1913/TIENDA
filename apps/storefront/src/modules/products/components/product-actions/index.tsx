@@ -197,15 +197,15 @@ export default function ProductActions({
             <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-900">
               {isMayorSelected ? (
                 <span>
-                  📦 <strong>Embalaje Mayorista x {mayorUnits} uds</strong> •
-                  PUM: Sale a{" "}
+                  📦 <strong>Mayorista Tiendas (x {mayorUnits} uds)</strong> •
+                  Sale a{" "}
                   <strong>$ {pumUnitCop.toLocaleString("es-CO")} COP</strong>{" "}
                   por unidad
                 </span>
               ) : (
                 <span>
-                  🛍️ <strong>Venta al Detal por Unidad</strong> • Disponible
-                  también por caja mayorista ({mayorUnits} uds)
+                  🛍️ <strong>Detal Personas (Unidad)</strong> • También
+                  disponible precio Mayorista Tiendas desde 6+ uds o paca ({mayorUnits} uds)
                 </span>
               )}
             </div>
@@ -262,8 +262,8 @@ export default function ProductActions({
                 : !inStock || !isValidVariant
                 ? "Agotado"
                 : isMayorSelected
-                ? `📦 Llevar por Mayor (${quantity})`
-                : `🛒 Llevar al Detal (${quantity})`}
+                ? `📦 Llevar Mayorista Tiendas (${quantity})`
+                : `🛒 Llevar Detal Personas (${quantity})`}
             </Button>
           </div>
         </form>

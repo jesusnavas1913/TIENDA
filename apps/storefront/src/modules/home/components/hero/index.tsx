@@ -20,8 +20,8 @@ const Hero = () => {
 
         <div className="flex items-center gap-3 shrink-0">
           <div className="bg-amber-400 text-green-950 px-3 py-1.5 rounded-xl text-center shadow">
-            <div className="text-xs font-black leading-tight">POR MAYOR Y AL DETAL</div>
-            <div className="text-[10px] font-bold">Mayorista desde 6+ uds (-15%)</div>
+            <div className="text-xs font-black leading-tight">DETAL PERSONAS • MAYORISTA TIENDAS</div>
+            <div className="text-[10px] font-bold">Precio Mayorista desde 6+ unidades</div>
           </div>
           <a
             href="https://wa.me/573207887306?text=Hola%20Max%20Ahorro%20Mayorista%2C%20quisiera%20hacer%20un%20pedido"
