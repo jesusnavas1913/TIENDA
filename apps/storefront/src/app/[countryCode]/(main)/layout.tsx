@@ -43,11 +43,11 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
         href="https://wa.me/573207887306?text=Hola%20Max%20Ahorro%20Mayorista%2C%20quiero%20hacer%20un%20pedido%20al%20detal%20o%20por%20mayor"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl border-2 border-white flex items-center gap-2 transition-transform hover:scale-105"
-        title="Atención y Pedidos por WhatsApp Colombia"
+        className="fixed bottom-5 right-5 z-40 bg-orange-500 hover:bg-orange-400 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl border-2 border-white flex items-center gap-2 transition-transform hover:scale-105"
+        title="Domicilios y Pedidos por WhatsApp Max Ahorro Mayorista"
       >
-        <span className="text-lg">💬</span>
-        <span className="hidden sm:inline">Pedidos WhatsApp (Mayor y Detal)</span>
+        <span className="text-lg">🛵</span>
+        <span className="hidden sm:inline">Domicilios 320 788 7306</span>
       </a>
       <Footer />
     </>

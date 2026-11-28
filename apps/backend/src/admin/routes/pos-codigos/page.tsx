@@ -152,16 +152,20 @@ const POSBarcodeManagerPage = () => {
     const t = text.toLowerCase()
     if (/big cola.*1\.75/i.test(t))
       return "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80"
+    if (/cifrut.*mora/i.test(t))
+      return "https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=600&q=80"
     if (/cifrut/i.test(t))
       return "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80"
     if (/agua|vida/i.test(t))
-      return "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=600&q=80"
-    if (/big.*(uva|manzana|naranja|pina|piña)/i.test(t))
-      return "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
+      return "https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80"
+    if (/pi[ñn]a/i.test(t))
+      return "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80"
+    if (/big.*(uva|manzana|naranja)/i.test(t))
+      return "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=600&q=80"
     if (/rexona/i.test(t))
       return "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80"
-    if (/puro.*jab|jabon/i.test(t))
-      return "https://images.unsplash.com/photo-1607006314187-578f7e6f3d9d?auto=format&fit=crop&w=600&q=80"
+    if (/puro.*jab|jabon|jabón/i.test(t))
+      return "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=600&q=80"
     if (/arroz/i.test(t))
       return "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"
     if (/cafe/i.test(t))

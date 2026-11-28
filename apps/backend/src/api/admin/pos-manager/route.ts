@@ -346,17 +346,36 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           : cleanUpdateBc
       }
       if (!Number.isNaN(priceCop) && priceCop > 0) {
-        variantUpdate.prices = [
-          { amount: priceCop, currency_code: "cop" },
-          {
-            amount: Math.max(1, Math.round(priceCop / 4200)),
-            currency_code: "eur",
-          },
-          {
-            amount: Math.max(1, Math.round(priceCop / 3900)),
-            currency_code: "usd",
-          },
-        ]
+        const unitsForTier = Math.max(1, Number(updatedMeta.mayor_units || 10))
+        const validMayor = Number(mayorPriceCop) > 0 ? Number(mayorPriceCop) : priceCop * unitsForTier
+        const unitMayorCop = Math.round(validMayor / unitsForTier)
+
+        if (!isMayor && unitMayorCop > 0 && unitMayorCop < priceCop) {
+          variantUpdate.prices = [
+            { amount: priceCop, currency_code: "cop", min_quantity: 1, max_quantity: 5 },
+            { amount: unitMayorCop, currency_code: "cop", min_quantity: 6 },
+            {
+              amount: Math.max(1, Math.round(priceCop / 4200)),
+              currency_code: "eur",
+            },
+            {
+              amount: Math.max(1, Math.round(priceCop / 3900)),
+              currency_code: "usd",
+            },
+          ]
+        } else {
+          variantUpdate.prices = [
+            { amount: priceCop, currency_code: "cop" },
+            {
+              amount: Math.max(1, Math.round(priceCop / 4200)),
+              currency_code: "eur",
+            },
+            {
+              amount: Math.max(1, Math.round(priceCop / 3900)),
+              currency_code: "usd",
+            },
+          ]
+        }
       }
 
       if (Object.keys(variantUpdate).length > 0) {
@@ -472,7 +491,8 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
                 Modalidad: "Al Detal (Unidad)",
               },
               prices: [
-                { amount: detalCopNum, currency_code: "cop" },
+                { amount: detalCopNum, currency_code: "cop", min_quantity: 1, max_quantity: 5 },
+                { amount: Math.round(mayorCopNum / mUnitsNum), currency_code: "cop", min_quantity: 6 },
                 {
                   amount: Math.max(1, Math.round(detalCopNum / 4200)),
                   currency_code: "eur",

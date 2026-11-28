@@ -159,17 +159,6 @@ const StoreLocatorColombia = () => {
           ))}
         </div>
       </div>
-
-      {/* Floating WhatsApp Order Assistant Button */}
-      <a
-        href="https://wa.me/573207887306?text=Hola%20Max%20Ahorro%20Mayorista%2C%20quiero%20cotizar%20un%20pedido%20al%20por%20mayor%20%2F%20detal"
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 z-50 bg-orange-500 hover:bg-orange-400 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl border-2 border-white flex items-center gap-2 hover:scale-105 transition-transform"
-      >
-        <span className="text-lg">🛵</span>
-        <span>Domicilios 320 788 7306</span>
-      </a>
     </section>
   )
 }
