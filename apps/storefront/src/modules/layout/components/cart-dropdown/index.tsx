@@ -112,10 +112,14 @@ const CartDropdown = ({
       <Popover className="relative h-full">
         <PopoverButton className="h-full">
           <LocalizedClientLink
-            className="hover:text-emerald-600 font-bold flex items-center gap-1.5 bg-emerald-50 text-emerald-800 px-3.5 py-1.5 rounded-full border border-emerald-200 transition-colors"
+            className="hover:text-emerald-600 font-bold text-xs sm:text-sm flex items-center gap-1 bg-emerald-50 text-emerald-800 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-emerald-200 transition-colors whitespace-nowrap"
             href="/cart"
             data-testid="nav-cart-link"
-          >{`🛒 Carrito (${totalItems})`}</LocalizedClientLink>
+          >
+            <span>🛒</span>
+            <span className="hidden sm:inline">Carrito</span>
+            <span>({totalItems})</span>
+          </LocalizedClientLink>
         </PopoverButton>
         <Transition
           show={cartDropdownOpen}
@@ -129,7 +133,7 @@ const CartDropdown = ({
         >
           <PopoverPanel
             static
-            className="hidden small:block absolute top-[calc(100%+1px)] right-0 bg-white border-x border-b border-gray-200 w-[420px] text-ui-fg-base"
+            className="hidden small:block absolute top-[calc(100%+1px)] right-0 bg-white border-x border-b border-gray-200 w-[min(420px,92vw)] text-ui-fg-base shadow-xl rounded-b-2xl"
             data-testid="nav-cart-dropdown"
           >
             <div className="p-4 border-b border-slate-100 flex flex-col gap-2 bg-slate-50">

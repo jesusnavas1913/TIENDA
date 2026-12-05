@@ -424,23 +424,23 @@ export default function QuickSupermarketCatalog({
                     </div>
                   </div>
 
-                  {/* Controles de Cantidad y Agregar al Carrito */}
-                  <div className="flex items-center gap-1.5">
-                    <div className="flex items-center border border-slate-200 rounded-lg bg-slate-50 h-8">
+                  {/* Controles de Cantidad y Agregar al Carrito (Responsive Celular/Tablet/PC) */}
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+                    <div className="flex items-center justify-between sm:justify-center border border-slate-200 rounded-lg bg-slate-50 h-9 sm:h-8">
                       <button
                         type="button"
                         onClick={() => changeQty(p.id, -1)}
-                        className="w-7 h-full flex items-center justify-center text-slate-600 hover:bg-slate-200 text-xs font-bold"
+                        className="w-9 sm:w-7 h-full flex items-center justify-center text-slate-700 hover:bg-slate-200 text-sm sm:text-xs font-bold rounded-l-lg"
                       >
                         −
                       </button>
-                      <span className="w-6 text-center text-xs font-bold text-slate-900">
+                      <span className="w-8 sm:w-6 text-center text-xs font-black text-slate-900">
                         {qty}
                       </span>
                       <button
                         type="button"
                         onClick={() => changeQty(p.id, 1)}
-                        className="w-7 h-full flex items-center justify-center text-slate-600 hover:bg-slate-200 text-xs font-bold"
+                        className="w-9 sm:w-7 h-full flex items-center justify-center text-slate-700 hover:bg-slate-200 text-sm sm:text-xs font-bold rounded-r-lg"
                       >
                         +
                       </button>
@@ -450,7 +450,7 @@ export default function QuickSupermarketCatalog({
                       type="button"
                       disabled={isAdding}
                       onClick={() => handleAddToCart(p)}
-                      className={`flex-1 h-8 rounded-lg text-xs font-black transition flex items-center justify-center gap-1 shadow-sm ${
+                      className={`flex-1 h-9 sm:h-8 rounded-lg text-xs font-black transition flex items-center justify-center gap-1 shadow-sm ${
                         isAdded
                           ? "bg-emerald-800 text-white"
                           : saleMode === "mayor"

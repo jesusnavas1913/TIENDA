@@ -14,10 +14,11 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
   return (
     <div>
       <div className="pb-3 flex items-center justify-between">
-        <Heading className="text-[2rem] leading-[2.75rem] font-extrabold text-slate-900">
+        <Heading className="text-xl sm:text-[2rem] leading-tight sm:leading-[2.75rem] font-extrabold text-slate-900">
           🛒 Mi Carrito de Compra
         </Heading>
       </div>
+      <div className="w-full overflow-x-auto -mx-2 px-2 sm:mx-0 sm:px-0">
       <Table>
         <Table.Header className="border-t-0">
           <Table.Row className="text-ui-fg-subtle txt-medium-plus">
@@ -52,6 +53,7 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
               })}
         </Table.Body>
       </Table>
+      </div>
     </div>
   )
 }

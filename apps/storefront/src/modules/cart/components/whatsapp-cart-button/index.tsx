@@ -152,6 +152,11 @@ export default function WhatsAppCartButton({
   const [addressRef, setAddressRef] = useState(
     () => loadSavedProfile().addressRef
   )
+  const [gpsCoords, setGpsCoords] = useState<{
+    lat: number
+    lng: number
+    accuracy: number
+  } | null>(null)
   const [gpsUrl, setGpsUrl] = useState<string>("")
   const [gpsStatus, setGpsStatus] = useState<string>("")
   const [gpsLoading, setGpsLoading] = useState(false)
@@ -170,27 +175,70 @@ export default function WhatsAppCartButton({
       ? cashAmountNum - subtotal
       : 0
 
+  const applyGpsPosition = (pos: GeolocationPosition) => {
+    const lat = Number(pos.coords.latitude.toFixed(6))
+    const lng = Number(pos.coords.longitude.toFixed(6))
+    const accuracy = Math.round(pos.coords.accuracy || 0)
+    // Enlace universal de Google Maps (abre app en Android/iPhone con pin y botón "Cómo llegar")
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
+    setGpsCoords({ lat, lng, accuracy })
+    setGpsUrl(mapsUrl)
+    setGpsStatus(
+      accuracy > 0
+        ? `✅ Ubicación exacta lista (~${accuracy}m de precisión). Se enviará enlace directo a Google Maps.`
+        : "✅ Ubicación exacta lista. Se enviará enlace directo a Google Maps."
+    )
+    setFormError(null)
+    setGpsLoading(false)
+  }
+
   const handleCaptureGps = () => {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
-      setGpsStatus("Tu navegador no permite GPS; escribe una referencia corta arriba.")
+      setGpsStatus(
+        "Tu navegador no tiene GPS disponible. Escribe tu dirección/referencia o envía tu pin en el chat de WhatsApp."
+      )
       return
     }
+    if (
+      typeof window !== "undefined" &&
+      !window.isSecureContext &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1"
+    ) {
+      setGpsStatus(
+        "⚠️ En conexiones sin HTTPS el celular bloquea el GPS del navegador. Al abrir WhatsApp toca 📎 → Ubicación → Ubicación en tiempo real."
+      )
+      return
+    }
+
     setGpsLoading(true)
-    setGpsStatus("Ubicando...")
+    setGpsStatus("📡 Capturando tu ubicación GPS exacta...")
+
+    // Intento 1: Alta precisión (satélite GPS del celular)
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = pos.coords.latitude.toFixed(6)
-        const lng = pos.coords.longitude.toFixed(6)
-        setGpsUrl(`https://maps.google.com/?q=${lat},${lng}`)
-        setGpsStatus("✅ Ubicación GPS lista (va con link de Google Maps)")
-        setFormError(null)
-        setGpsLoading(false)
+      applyGpsPosition,
+      (err) => {
+        if (err.code === err.PERMISSION_DENIED) {
+          setGpsStatus(
+            "⚠️ Permiso de ubicación bloqueado. Actívalo en el candado del navegador o envía tu ubicación en tiempo real directo en el chat de WhatsApp."
+          )
+          setGpsLoading(false)
+          return
+        }
+        // Intento 2: Respaldo por red/antenas (muy útil dentro de casas o locales)
+        setGpsStatus("📡 Ajustando señal por red móvil/Wi-Fi...")
+        navigator.geolocation.getCurrentPosition(
+          applyGpsPosition,
+          () => {
+            setGpsStatus(
+              "⚠️ No logramos señal GPS aquí adentro. Escribe tu dirección/referencia o adjunta tu ubicación en WhatsApp."
+            )
+            setGpsLoading(false)
+          },
+          { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
+        )
       },
-      () => {
-        setGpsStatus("⚠️ Sin permiso GPS. Escribe tu dirección/referencia corta.")
-        setGpsLoading(false)
-      },
-      { enableHighAccuracy: true, timeout: 10000 }
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
     )
   }
 
@@ -323,9 +371,42 @@ export default function WhatsAppCartButton({
             </span>
           </button>
           {gpsStatus && (
-            <p className="text-[10px] font-semibold text-emerald-900 px-1">
+            <p className="text-[10px] font-semibold text-emerald-900 px-1 leading-snug">
               {gpsStatus}
             </p>
+          )}
+          {gpsCoords && gpsUrl && (
+            <div className="rounded-xl overflow-hidden border border-emerald-300 bg-white space-y-1.5 p-2">
+              <div className="h-28 w-full rounded-lg overflow-hidden bg-slate-100">
+                <iframe
+                  title="Vista previa de tu ubicación GPS"
+                  src={`https://www.openstreetmap.org/export/embed.html?bbox=${gpsCoords.lng - 0.004}%2C${gpsCoords.lat - 0.003}%2C${gpsCoords.lng + 0.004}%2C${gpsCoords.lat + 0.003}&layer=mapnik&marker=${gpsCoords.lat}%2C${gpsCoords.lng}`}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 text-[10px]">
+                <a
+                  href={gpsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-extrabold text-emerald-700 underline"
+                >
+                  🗺️ Ver mi punto en Google Maps
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGpsCoords(null)
+                    setGpsUrl("")
+                    setGpsStatus("")
+                  }}
+                  className="font-bold text-rose-600 underline"
+                >
+                  Quitar GPS
+                </button>
+              </div>
+            </div>
           )}
         </div>
 
