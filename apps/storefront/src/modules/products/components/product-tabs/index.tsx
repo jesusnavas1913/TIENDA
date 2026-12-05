@@ -42,16 +42,22 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
 }
 
 const ProductInfoTab = ({ product }: ProductTabsProps) => {
-  const meta = (product.metadata || {}) as Record<string, any>
+  const meta = (product.metadata || {}) as Record<string, unknown>
+  const barcode =
+    (typeof meta.barcode === "string" && meta.barcode) ||
+    product.variants?.[0]?.barcode ||
+    "770 Colombia"
+  const detalLabel =
+    typeof meta.detal_label === "string" && meta.detal_label
+      ? meta.detal_label
+      : "Precio por Unidad"
   return (
     <div className="text-small-regular py-8">
       <div className="grid grid-cols-2 gap-x-8">
         <div className="flex flex-col gap-y-4">
           <div>
             <span className="font-semibold">Código de Barras GS1</span>
-            <p className="font-mono">
-              {meta.barcode || product.variants?.[0]?.barcode || "770 Colombia"}
-            </p>
+            <p className="font-mono">{barcode}</p>
           </div>
           <div>
             <span className="font-semibold">Origen / Calidad</span>
@@ -59,7 +65,7 @@ const ProductInfoTab = ({ product }: ProductTabsProps) => {
           </div>
           <div>
             <span className="font-semibold">Detal Personas</span>
-            <p>{meta.detal_label || "Precio por Unidad"}</p>
+            <p>{detalLabel}</p>
           </div>
         </div>
         <div className="flex flex-col gap-y-4">

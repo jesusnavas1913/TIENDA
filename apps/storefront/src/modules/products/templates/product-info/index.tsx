@@ -7,11 +7,17 @@ type ProductInfoProps = {
 }
 
 const ProductInfo = ({ product }: ProductInfoProps) => {
-  const meta = (product.metadata || {}) as Record<string, any>
+  const meta = (product.metadata || {}) as Record<string, unknown>
   const barcode =
-    meta.barcode || product.variants?.[0]?.barcode || "7701001001"
-  const sede = meta.sede || "Sede Principal"
-  const stockQty = meta.stock_qty ?? 150
+    (typeof meta.barcode === "string" && meta.barcode) ||
+    product.variants?.[0]?.barcode ||
+    "7701001001"
+  const sede =
+    typeof meta.sede === "string" && meta.sede ? meta.sede : "Sede Principal"
+  const stockQty =
+    typeof meta.stock_qty === "number" || typeof meta.stock_qty === "string"
+      ? meta.stock_qty
+      : 150
 
   return (
     <div id="product-info">

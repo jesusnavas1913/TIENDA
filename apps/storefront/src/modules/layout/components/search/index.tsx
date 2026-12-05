@@ -45,8 +45,10 @@ const Search = () => {
     const q = query.trim().toLowerCase()
     if (!q) return products.slice(0, 8)
     return products.filter((p) => {
+      const meta = (p.metadata || {}) as Record<string, unknown>
+      const metaBarcode = typeof meta.barcode === "string" ? meta.barcode : ""
       const barcode = (
-        (p.metadata as any)?.barcode ||
+        metaBarcode ||
         p.variants?.[0]?.barcode ||
         ""
       ).toLowerCase()
@@ -69,7 +71,10 @@ const Search = () => {
       variants.find((v) => v.title?.toLowerCase().includes("mayor")) ||
       variants[1]
 
-    const extractCop = (v: any, fallback: number) => {
+    const extractCop = (
+      v: HttpTypes.StoreProductVariant | undefined,
+      fallback: number
+    ) => {
       const calc = v?.calculated_price?.calculated_amount
       const code = (v?.calculated_price?.currency_code || "COP").toUpperCase()
       if (calc != null) {
@@ -78,13 +83,16 @@ const Search = () => {
       return fallback
     }
 
+    const meta = (p.metadata || {}) as Record<string, unknown>
+    const metaBarcode = typeof meta.barcode === "string" ? meta.barcode : ""
+
     return {
       detalVar,
       mayorVar,
       detalCop: extractCop(detalVar, 6500),
       mayorCop: extractCop(mayorVar, 52000),
       barcode:
-        (p.metadata as any)?.barcode ||
+        metaBarcode ||
         detalVar?.barcode ||
         "7701001001",
     }

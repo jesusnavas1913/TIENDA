@@ -327,6 +327,7 @@ export default function WhatsAppCartButton({
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-orange-400"
           />
           <select
+            aria-label="Zona de cobertura"
             value={city}
             onChange={(e) => setCity(e.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-orange-400"

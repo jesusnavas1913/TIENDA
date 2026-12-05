@@ -46,7 +46,7 @@ export default async function Nav() {
         </div>
       </div>
 
-      <header className="relative h-16 sm:h-18 mx-auto border-b duration-200 bg-white/95 backdrop-blur-md border-slate-200/80 shadow-sm">
+      <header className="relative h-16 sm:h-[72px] mx-auto border-b duration-200 bg-white/95 backdrop-blur-md border-slate-200/80 shadow-sm">
         <nav className="content-container flex items-center justify-between gap-2 w-full h-full px-3 sm:px-6">
           <div className="flex-1 basis-0 h-full flex items-center gap-x-3 sm:gap-x-5 min-w-0">
             <div className="h-full flex items-center shrink-0">

@@ -136,16 +136,14 @@ export default function ProductActions({
     handleAddToCart()
   }
 
-  const meta = (product.metadata || {}) as Record<string, any>
-  const mayorUnits = Math.max(1, Number(meta.mayor_units || 10))
+  const meta = (product.metadata || {}) as Record<string, unknown>
+  const sede =
+    typeof meta.sede === "string" && meta.sede ? meta.sede : "Sede Principal"
   const isMayorSelected =
     selectedVariant?.title?.toLowerCase().includes("mayor") ||
     selectedVariant?.sku?.toUpperCase().startsWith("MAYOR")
   const selectedAmount =
-    (selectedVariant as any)?.calculated_price?.calculated_amount || 0
-  const pumUnitCop = isMayorSelected
-    ? Math.round(selectedAmount / mayorUnits)
-    : selectedAmount
+    selectedVariant?.calculated_price?.calculated_amount ?? 0
 
   return (
     <>
@@ -215,7 +213,7 @@ export default function ProductActions({
               data-testid="product-availability"
             >
               {inStock
-                ? `● Disponible en inventario (${meta.sede || "Sede Principal"})`
+                ? `● Disponible en inventario (${sede})`
                 : "Agotado temporalmente"}
             </p>
           )}

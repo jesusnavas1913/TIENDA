@@ -244,6 +244,8 @@ export default function QuickSupermarketCatalog({
           <span className="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
           {searchQuery && (
             <button
+              type="button"
+              aria-label="Limpiar búsqueda"
               onClick={() => setSearchQuery("")}
               className="absolute right-3 top-2 text-xs text-slate-400 hover:text-slate-600"
             >
@@ -346,6 +348,7 @@ export default function QuickSupermarketCatalog({
           <h3 className="text-base font-bold text-slate-800">No encontramos productos con ese filtro</h3>
           <p className="text-xs text-slate-500 mt-1">Prueba seleccionando otro producto o limpiando la búsqueda.</p>
           <button
+            type="button"
             onClick={() => {
               setSelectedCategory("all")
               setSelectedSubFilter("Todos")
@@ -353,7 +356,7 @@ export default function QuickSupermarketCatalog({
             }}
             className="mt-4 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800"
           >
-            Ver todos los 38 productos
+            Ver todos los productos ({products.length})
           </button>
         </div>
       ) : (
@@ -429,6 +432,7 @@ export default function QuickSupermarketCatalog({
                     <div className="flex items-center justify-between sm:justify-center border border-slate-200 rounded-lg bg-slate-50 h-9 sm:h-8">
                       <button
                         type="button"
+                        aria-label="Disminuir cantidad"
                         onClick={() => changeQty(p.id, -1)}
                         className="w-9 sm:w-7 h-full flex items-center justify-center text-slate-700 hover:bg-slate-200 text-sm sm:text-xs font-bold rounded-l-lg"
                       >
@@ -439,6 +443,7 @@ export default function QuickSupermarketCatalog({
                       </span>
                       <button
                         type="button"
+                        aria-label="Aumentar cantidad"
                         onClick={() => changeQty(p.id, 1)}
                         className="w-9 sm:w-7 h-full flex items-center justify-center text-slate-700 hover:bg-slate-200 text-sm sm:text-xs font-bold rounded-r-lg"
                       >

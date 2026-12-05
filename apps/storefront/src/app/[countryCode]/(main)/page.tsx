@@ -1,10 +1,9 @@
 import { Metadata } from "next"
 
-import FeaturedProducts from "@modules/home/components/featured-products"
 import Hero from "@modules/home/components/hero"
 import QuickSupermarketCatalog from "@modules/home/components/quick-catalog"
 import StoreLocatorColombia from "@modules/home/components/store-locator"
-import { listCollections } from "@lib/data/collections"
+import { HttpTypes } from "@medusajs/types"
 import { listProducts } from "@lib/data/products"
 import { getRegion, listRegions } from "@lib/data/regions"
 import { toJsonLd } from "@lib/util/product-structured-data"
@@ -23,7 +22,7 @@ export async function generateMetadata(props: {
   return {
     title: "Max Ahorro Mayorista | Supermercado Online Al Detal y Al por Mayor (COP)",
     description:
-      "Compra tu mercado por unidad al detal o por caja y bulto mayorista en Pesos Colombianos (COP) con entrega en 30 minutos.",
+      "Compra tu mercado al detal para tu hogar o al por mayor para tu tienda sin unidades mínimas en Pesos Colombianos (COP) con domicilio rápido.",
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {
@@ -48,11 +47,7 @@ export default async function Home(props: {
 
   const region = (await getRegion(countryCode)) || (await getRegion("co"))
 
-  const { collections } = await listCollections({
-    fields: "id, handle, title",
-  }).catch(() => ({ collections: [] }))
-
-  let allProducts: any[] = []
+  let allProducts: HttpTypes.StoreProduct[] = []
   if (region) {
     try {
       const { response } = await listProducts({

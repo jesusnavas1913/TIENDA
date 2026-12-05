@@ -1,18 +1,13 @@
 import { listCategories } from "@lib/data/categories";
-import { listCollections } from "@lib/data/collections";
-import { Text, clx } from "@modules/common/components/ui";
+import { Text } from "@modules/common/components/ui";
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link";
-import MedusaCTA from "@modules/layout/components/medusa-cta";
 
 export default async function Footer() {
-  const [{ collections }, productCategories] = await Promise.all([
-    listCollections({ fields: "id,handle,title" }),
-    listCategories({
-      fields:
-        "id,name,handle,parent_category_id,category_children.id,category_children.name,category_children.handle",
-    }),
-  ]);
+  const productCategories = await listCategories({
+    fields:
+      "id,name,handle,parent_category_id,category_children.id,category_children.name,category_children.handle",
+  });
 
   return (
     <footer className="border-t border-slate-200 bg-white text-slate-800 w-full mt-10">
