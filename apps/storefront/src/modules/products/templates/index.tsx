@@ -27,22 +27,22 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   return (
     <>
       <div
-        className="content-container  flex flex-col small:flex-row small:items-start py-6 relative"
+        className="content-container flex flex-col lg:flex-row lg:items-start gap-6 py-4 sm:py-6 relative"
         data-testid="product-container"
       >
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-6">
+        <div className="flex flex-col lg:sticky lg:top-28 lg:max-w-[300px] w-full gap-y-4 sm:gap-y-6 order-2 lg:order-1">
           <ProductInfo product={product} />
           <ProductTabs product={product} />
         </div>
-        <div className="block w-full relative">
+        <div className="block w-full relative order-1 lg:order-2">
           <VariantImageGallery product={product} />
         </div>
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[340px] w-full py-8 gap-y-8">
+        <div className="flex flex-col lg:sticky lg:top-28 lg:max-w-[340px] w-full gap-y-6 order-3">
           <ProductActions product={product} region={region} />
         </div>
       </div>
       <div
-        className="content-container my-16 small:my-32"
+        className="content-container my-10 sm:my-16 lg:my-24"
         data-testid="related-products-container"
       >
         <Suspense fallback={<SkeletonRelatedProducts />}>

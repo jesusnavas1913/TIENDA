@@ -29,16 +29,16 @@ const StoreLocatorColombia = () => {
   return (
     <section
       id="mapa-sedes-colombia"
-      className="w-full bg-white border-t border-slate-200 py-14"
+      className="w-full bg-white border-t border-slate-200 py-8 sm:py-14"
     >
       <div className="content-container">
         {/* Section Header */}
-        <div className="flex flex-col small:flex-row small:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-7 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-900 border border-orange-300 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-900 border border-orange-300 px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider mb-2">
               📍 Zonas de Cobertura • Max Ahorro Mayorista
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-green-950">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-green-950 leading-tight">
               Domicilios Directos a tu Hogar o Negocio
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
@@ -86,23 +86,25 @@ const StoreLocatorColombia = () => {
               className="rounded-3xl border border-slate-200 bg-slate-50/60 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col"
             >
               {/* Interactive OpenStreetMap Iframe */}
-              <div className="relative h-52 w-full bg-slate-200 border-b border-slate-200">
+              <div className="relative h-48 sm:h-56 w-full bg-slate-200 border-b border-slate-200">
                 <iframe
                   title={`Mapa ${branch.city}`}
                   src={branch.mapEmbed}
                   className="w-full h-full border-0"
                   loading="lazy"
                 />
-                <span className="absolute top-3 left-3 bg-slate-900/90 text-white text-xs font-extrabold px-3 py-1 rounded-full backdrop-blur-md">
-                  📍 {branch.city}
-                </span>
-                <span className="absolute top-3 right-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
-                  {branch.type}
-                </span>
+                <div className="absolute top-2.5 inset-x-2.5 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
+                  <span className="bg-slate-900/90 text-white text-[10px] sm:text-xs font-extrabold px-2.5 sm:px-3 py-1 rounded-full backdrop-blur-md">
+                    📍 {branch.city}
+                  </span>
+                  <span className="bg-emerald-600 text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                    {branch.type}
+                  </span>
+                </div>
               </div>
 
               {/* Branch Details */}
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
                   <h3 className="text-lg font-extrabold text-slate-900">
                     {branch.name}
@@ -127,18 +129,18 @@ const StoreLocatorColombia = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-slate-700">
+                <div className="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <span className="text-xs font-bold text-slate-700 text-center sm:text-left">
                     📞 {branch.phone}
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
                     <a
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                         `${branch.address}, ${branch.city}, Colombia`
                       )}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-extrabold bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-300 px-3 py-1.5 rounded-xl transition-colors"
+                      className="text-xs font-extrabold bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-300 px-3 py-2 sm:py-1.5 rounded-xl transition-colors text-center"
                     >
                       🗺️ Cómo llegar
                     </a>
@@ -148,9 +150,9 @@ const StoreLocatorColombia = () => {
                       )}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-extrabold bg-orange-500 hover:bg-orange-400 text-white px-3 py-1.5 rounded-xl transition-colors"
+                      className="text-xs font-extrabold bg-orange-500 hover:bg-orange-400 text-white px-3 py-2 sm:py-1.5 rounded-xl transition-colors text-center"
                     >
-                      💬 Pedir por WhatsApp
+                      💬 WhatsApp
                     </a>
                   </div>
                 </div>

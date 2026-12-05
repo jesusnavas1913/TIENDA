@@ -50,8 +50,8 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="content-container flex flex-col w-full py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-200">
+      <div className="content-container flex flex-col w-full py-8 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-slate-200">
           <div className="space-y-3">
             <LocalizedClientLink
               href="/"
@@ -139,9 +139,9 @@ export default async function Footer() {
           <Text className="font-medium text-center sm:text-left">
             © {new Date().getFullYear()} Max Ahorro Mayorista — ¡Más cerca de ti, siempre!
           </Text>
-          <div className="flex items-center gap-4 text-xs font-bold text-slate-600">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-bold text-slate-600">
             <span>🛡️ Frescura 100% Garantizada</span>
-            <span>•</span>
+            <span className="hidden sm:inline">•</span>
             <span>🇨🇴 100% Producto Colombiano</span>
           </div>
         </div>

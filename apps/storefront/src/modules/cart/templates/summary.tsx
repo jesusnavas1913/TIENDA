@@ -14,7 +14,7 @@ type SummaryProps = {
 const Summary = ({ cart }: SummaryProps) => {
   return (
     <div className="flex flex-col gap-y-4">
-      <Heading level="h2" className="text-[1.75rem] font-black leading-[2.25rem] text-slate-900">
+      <Heading level="h2" className="text-xl sm:text-[1.75rem] font-black leading-tight sm:leading-[2.25rem] text-slate-900">
         Resumen del Pedido
       </Heading>
       <Divider />

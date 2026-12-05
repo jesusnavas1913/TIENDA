@@ -19,8 +19,8 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       <head>
         <link rel="ucp" href="/.well-known/ucp" />
       </head>
-      <body className="overflow-x-hidden antialiased bg-white text-slate-900">
-        <main className="relative overflow-x-hidden">{props.children}</main>
+      <body className="overflow-x-clip antialiased bg-white text-slate-900">
+        <main className="relative overflow-x-clip">{props.children}</main>
       </body>
     </html>
   )

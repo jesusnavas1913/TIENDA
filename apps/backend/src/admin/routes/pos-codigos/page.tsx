@@ -1052,41 +1052,41 @@ const POSBarcodeManagerPage = () => {
   }
 
   return (
-    <div className="flex flex-col gap-y-6 p-6 max-w-7xl mx-auto font-sans">
-      {/* 1. TOP HEADER - CLEAN & PROFESSIONAL */}
-      <div className="bg-ui-bg-base border rounded-2xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">🏪</span>
-            <Heading level="h1" className="text-xl font-black text-ui-fg-base tracking-tight">
-              Max Ahorro Mayorista • Panel de Gestión Inteligente
+    <div className="flex flex-col gap-y-4 sm:gap-y-6 p-3 sm:p-5 lg:p-6 max-w-7xl mx-auto font-sans w-full overflow-x-clip">
+      {/* 1. TOP HEADER - CLEAN & RESPONSIVE (CELULAR / TABLET / PC) */}
+      <div className="bg-ui-bg-base border rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xl sm:text-2xl">🏪</span>
+            <Heading level="h1" className="text-base sm:text-xl font-black text-ui-fg-base tracking-tight leading-tight">
+              Max Ahorro Mayorista • Panel de Gestión
             </Heading>
-            <Badge color="green" className="text-xs font-bold">
+            <Badge color="green" className="text-[11px] font-bold">
               En Vivo
             </Badge>
           </div>
-          <Text className="text-xs text-ui-fg-muted mt-1">
+          <Text className="text-xs text-ui-fg-muted mt-1 leading-snug">
             Gestión manual de productos, costos y precios (Detal Personas 20% / Mayorista Tiendas 15%, sin mínimos) con sincronización en vivo.
           </Text>
         </div>
 
-        {/* 3 CLEAN TABS - CATÁLOGO MANUAL PRIMERO */}
-        <div className="flex items-center gap-2 bg-ui-bg-subtle p-1.5 rounded-xl border">
+        {/* 3 CLEAN TABS - RESPONSIVE CELULAR / TABLET / PC */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex items-stretch lg:items-center gap-1.5 sm:gap-2 bg-ui-bg-subtle p-1.5 rounded-xl border w-full lg:w-auto shrink-0">
           <Button
             size="small"
             variant={activeTab === "catalogo" ? "primary" : "secondary"}
             type="button"
-            className={activeTab === "catalogo" ? "bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow" : "font-medium"}
+            className={`w-full lg:w-auto justify-center whitespace-nowrap ${activeTab === "catalogo" ? "bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow" : "font-medium"}`}
             onClick={() => setActiveTab("catalogo")}
           >
-            📋 1. Catálogo y Precios ({products.length})
+            📋 1. Catálogo ({products.length})
           </Button>
 
           <Button
             size="small"
             variant={activeTab === "etiquetas" ? "primary" : "secondary"}
             type="button"
-            className={activeTab === "etiquetas" ? "bg-slate-900 text-white font-extrabold shadow" : "font-medium"}
+            className={`w-full lg:w-auto justify-center whitespace-nowrap ${activeTab === "etiquetas" ? "bg-slate-900 text-white font-extrabold shadow" : "font-medium"}`}
             onClick={() => setActiveTab("etiquetas")}
           >
             🖨️ 2. Etiquetas & Excel
@@ -1096,10 +1096,10 @@ const POSBarcodeManagerPage = () => {
             size="small"
             variant={activeTab === "ia-ocr" ? "primary" : "secondary"}
             type="button"
-            className={activeTab === "ia-ocr" ? "bg-slate-900 text-white font-extrabold shadow" : "font-medium"}
+            className={`w-full lg:w-auto justify-center whitespace-nowrap ${activeTab === "ia-ocr" ? "bg-slate-900 text-white font-extrabold shadow" : "font-medium"}`}
             onClick={() => setActiveTab("ia-ocr")}
           >
-            🤖 3. Escáner OCR (Luego)
+            🤖 3. Escáner OCR
           </Button>
         </div>
       </div>
@@ -1251,7 +1251,7 @@ const POSBarcodeManagerPage = () => {
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t mt-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-4 border-t mt-4">
                 <div className="text-[11px] text-ui-fg-muted">
                   Detecta pasillos, pacas, cajas y costos automáticamente.
                 </div>
@@ -1260,7 +1260,7 @@ const POSBarcodeManagerPage = () => {
                   variant="primary"
                   type="button"
                   isLoading={iaProcessing}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
                   onClick={() => processInvoiceWithOcr()}
                 >
                   ⚡ Analizar y Clasificar con IA
@@ -1271,14 +1271,14 @@ const POSBarcodeManagerPage = () => {
 
           {/* STEP 3: RESULTADOS CLASIFICADOS LISTOS PARA PUBLICAR */}
           {iaScannedItems.length > 0 && (
-            <div className="bg-ui-bg-base border rounded-2xl p-6 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b">
+            <div className="bg-ui-bg-base border rounded-2xl p-4 sm:p-6 shadow-sm">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 mb-4 border-b">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">
                       3
                     </span>
-                    <Heading level="h2" className="text-base font-black text-ui-fg-base">
+                    <Heading level="h2" className="text-sm sm:text-base font-black text-ui-fg-base">
                       Productos Identificados por la IA ({iaScannedItems.length})
                     </Heading>
                   </div>
@@ -1289,26 +1289,26 @@ const POSBarcodeManagerPage = () => {
 
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-semibold text-ui-fg-muted mr-1">
-                    Cambiar margen general:
+                    Margen general:
                   </span>
                   <button
                     type="button"
                     onClick={() => handleApplyMarginToAll(10)}
-                    className="px-2.5 py-1 text-xs font-bold rounded-lg border bg-ui-bg-subtle hover:bg-ui-bg-base-hover"
+                    className="px-2.5 py-1.5 text-xs font-bold rounded-lg border bg-ui-bg-subtle hover:bg-ui-bg-base-hover"
                   >
                     10%
                   </button>
                   <button
                     type="button"
                     onClick={() => handleApplyMarginToAll(15)}
-                    className="px-2.5 py-1 text-xs font-bold rounded-lg border bg-ui-bg-subtle hover:bg-ui-bg-base-hover"
+                    className="px-2.5 py-1.5 text-xs font-bold rounded-lg border bg-ui-bg-subtle hover:bg-ui-bg-base-hover"
                   >
                     15%
                   </button>
                   <button
                     type="button"
                     onClick={() => handleApplyMarginToAll(20)}
-                    className="px-2.5 py-1 text-xs font-bold rounded-lg border bg-ui-bg-subtle hover:bg-ui-bg-base-hover"
+                    className="px-2.5 py-1.5 text-xs font-bold rounded-lg border bg-ui-bg-subtle hover:bg-ui-bg-base-hover"
                   >
                     20%
                   </button>
@@ -1318,10 +1318,10 @@ const POSBarcodeManagerPage = () => {
                     type="button"
                     size="small"
                     isLoading={iaProcessing}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow-md px-4 py-2 ml-2"
+                    className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow-md px-4 py-2 sm:ml-2"
                     onClick={handlePublishToStorefront}
                   >
-                    🚀 Publicar Todo en la Tienda del Cliente (1 Clic)
+                    🚀 Publicar Todo en la Tienda (1 Clic)
                   </Button>
                 </div>
               </div>
@@ -1446,10 +1446,10 @@ const POSBarcodeManagerPage = () => {
 
       {/* PESTAÑA 1: CATÁLOGO MANUAL, AGREGAR PRODUCTO & EDICIÓN DE PRECIOS */}
       {activeTab === "catalogo" && (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4 sm:gap-5">
           {/* FORMULARIO RÁPIDO PARA METER PRODUCTO MANUAL (NOMBRE + PRECIO) */}
-          <div className="bg-ui-bg-base border-2 border-emerald-600/40 rounded-2xl p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
+          <div className="bg-ui-bg-base border-2 border-emerald-600/40 rounded-2xl p-4 sm:p-5 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
               <div>
                 <Heading level="h2" className="text-sm font-black text-emerald-900 flex items-center gap-2">
                   <span>➕</span> Agregar Producto Manual (Nombre y Precio)
@@ -1462,6 +1462,7 @@ const POSBarcodeManagerPage = () => {
                 size="small"
                 variant="secondary"
                 type="button"
+                className="w-full sm:w-auto shrink-0"
                 onClick={() => setShowNewForm((v) => !v)}
               >
                 {showNewForm ? "Ocultar formulario" : "➕ Nuevo Producto"}
@@ -1469,8 +1470,8 @@ const POSBarcodeManagerPage = () => {
             </div>
 
             {showNewForm && (
-              <form onSubmit={handleCreateManualProduct} className="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t">
-                <div className="md:col-span-4">
+              <form onSubmit={handleCreateManualProduct} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-3 border-t">
+                <div className="sm:col-span-2 lg:col-span-4">
                   <label className="text-[11px] font-bold text-ui-fg-muted block mb-1">
                     Nombre del producto *
                   </label>
@@ -1482,14 +1483,15 @@ const POSBarcodeManagerPage = () => {
                   />
                 </div>
 
-                <div className="md:col-span-3">
+                <div className="lg:col-span-3">
                   <label className="text-[11px] font-bold text-ui-fg-muted block mb-1">
                     Pasillo / Categoría
                   </label>
                   <select
+                    aria-label="Pasillo o categoría"
                     value={newCategoryId}
                     onChange={(e) => setNewCategoryId(e.target.value)}
-                    className="w-full h-8 px-2.5 rounded-lg border bg-ui-bg-field text-xs text-ui-fg-base"
+                    className="w-full h-9 sm:h-8 px-2.5 rounded-lg border bg-ui-bg-field text-xs text-ui-fg-base"
                   >
                     <option value="">Auto-detectar por nombre</option>
                     {categories.map((c) => (
@@ -1500,7 +1502,7 @@ const POSBarcodeManagerPage = () => {
                   </select>
                 </div>
 
-                <div className="md:col-span-2">
+                <div className="lg:col-span-2">
                   <label className="text-[11px] font-bold text-ui-fg-muted block mb-1">
                     Costo Base ($ COP)
                   </label>
@@ -1515,22 +1517,22 @@ const POSBarcodeManagerPage = () => {
                   />
                 </div>
 
-                <div className="md:col-span-3">
+                <div className="lg:col-span-3">
                   <label className="text-[11px] font-bold text-ui-fg-muted block mb-1">
                     Foto (Opcional)
                   </label>
-                  <label className="h-8 px-3 rounded-lg border border-dashed border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50 cursor-pointer flex items-center justify-center text-[11px] font-bold text-emerald-800 truncate">
+                  <label className="h-9 sm:h-8 px-3 rounded-lg border border-dashed border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50 cursor-pointer flex items-center justify-center text-[11px] font-bold text-emerald-800 truncate">
                     {newImageUrl ? "✅ Foto lista (cambiar)" : "📷 Subir foto o auto"}
                     <input type="file" accept="image/*" className="hidden" onChange={handleNewImageFile} />
                   </label>
                 </div>
 
-                <div className="md:col-span-4">
+                <div className="lg:col-span-4">
                   <label className="text-[11px] font-bold text-emerald-800 block mb-1">
                     Detal Personas: % ↔ $ COP
                   </label>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-16">
+                    <div className="w-16 shrink-0">
                       <Input
                         type="text"
                         inputMode="numeric"
@@ -1541,8 +1543,8 @@ const POSBarcodeManagerPage = () => {
                         className="font-mono font-bold text-emerald-700"
                       />
                     </div>
-                    <span className="text-xs font-bold text-emerald-700">% ↔ $</span>
-                    <div className="flex-1">
+                    <span className="text-xs font-bold text-emerald-700 shrink-0">% ↔ $</span>
+                    <div className="flex-1 min-w-0">
                       <Input
                         type="text"
                         inputMode="numeric"
@@ -1556,12 +1558,12 @@ const POSBarcodeManagerPage = () => {
                   </div>
                 </div>
 
-                <div className="md:col-span-5">
+                <div className="lg:col-span-5">
                   <label className="text-[11px] font-bold text-blue-800 block mb-1">
                     Mayorista Tiendas (sin mínimo): % ↔ $ COP
                   </label>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-16">
+                    <div className="w-16 shrink-0">
                       <Input
                         type="text"
                         inputMode="numeric"
@@ -1572,8 +1574,8 @@ const POSBarcodeManagerPage = () => {
                         className="font-mono font-bold text-blue-700"
                       />
                     </div>
-                    <span className="text-xs font-bold text-blue-700">% ↔ $</span>
-                    <div className="flex-1">
+                    <span className="text-xs font-bold text-blue-700 shrink-0">% ↔ $</span>
+                    <div className="flex-1 min-w-0">
                       <Input
                         type="text"
                         inputMode="numeric"
@@ -1587,13 +1589,13 @@ const POSBarcodeManagerPage = () => {
                   </div>
                 </div>
 
-                <div className="md:col-span-3 flex items-end">
+                <div className="sm:col-span-2 lg:col-span-3 flex items-end">
                   <Button
                     type="submit"
                     variant="primary"
                     size="small"
                     isLoading={creatingManual}
-                    className="w-full h-8 bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow"
+                    className="w-full h-10 sm:h-9 lg:h-8 bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow"
                   >
                     ✅ Guardar en la Tienda
                   </Button>
@@ -1602,10 +1604,10 @@ const POSBarcodeManagerPage = () => {
             )}
           </div>
 
-          <div className="bg-ui-bg-base border rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+          <div className="bg-ui-bg-base border rounded-2xl p-3.5 sm:p-5 lg:p-6 shadow-sm flex flex-col gap-4 sm:gap-5">
           {/* SEARCH & FILTER CONTROLS */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="w-full md:w-80">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="w-full lg:w-80">
               <Input
                 placeholder="Buscar por producto o código 770..."
                 value={search}
@@ -1615,12 +1617,12 @@ const POSBarcodeManagerPage = () => {
             </div>
 
             {/* MARGIN PRESETS (10%, 15%, 20%) */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-ui-fg-muted">Filtro de Margen:</span>
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="text-xs font-bold text-ui-fg-muted">Margen:</span>
               <button
                 type="button"
                 onClick={() => setSelectedMarginFilter("all")}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${
+                className={`px-2.5 py-1.5 sm:py-1 text-xs font-bold rounded-lg border ${
                   selectedMarginFilter === "all"
                     ? "bg-slate-900 text-white"
                     : "bg-ui-bg-subtle text-ui-fg-muted"
@@ -1631,7 +1633,7 @@ const POSBarcodeManagerPage = () => {
               <button
                 type="button"
                 onClick={() => setSelectedMarginFilter("margin-20")}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${
+                className={`px-2.5 py-1.5 sm:py-1 text-xs font-bold rounded-lg border ${
                   selectedMarginFilter === "margin-20"
                     ? "bg-emerald-600 text-white"
                     : "bg-ui-bg-subtle text-ui-fg-muted"
@@ -1642,7 +1644,7 @@ const POSBarcodeManagerPage = () => {
               <button
                 type="button"
                 onClick={() => setSelectedMarginFilter("margin-15")}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${
+                className={`px-2.5 py-1.5 sm:py-1 text-xs font-bold rounded-lg border ${
                   selectedMarginFilter === "margin-15"
                     ? "bg-blue-600 text-white"
                     : "bg-ui-bg-subtle text-ui-fg-muted"
@@ -1653,7 +1655,7 @@ const POSBarcodeManagerPage = () => {
               <button
                 type="button"
                 onClick={() => setSelectedMarginFilter("margin-10")}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${
+                className={`px-2.5 py-1.5 sm:py-1 text-xs font-bold rounded-lg border ${
                   selectedMarginFilter === "margin-10"
                     ? "bg-amber-600 text-white"
                     : "bg-ui-bg-subtle text-ui-fg-muted"
@@ -1664,10 +1666,10 @@ const POSBarcodeManagerPage = () => {
             </div>
           </div>
 
-          {/* PASILLOS BUTTONS */}
-          <div className="flex flex-wrap items-center gap-2 border-y py-3">
+          {/* PASILLOS BUTTONS (SWIPE EN CELULAR, WRAP EN TABLET/PC) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto sm:flex-wrap border-y py-2.5 sm:py-3">
             {[
-              { id: "all", label: "🛒 Todos los Pasillos" },
+              { id: "all", label: "🛒 Todos" },
               { id: "despensa", label: "🌾 Despensa y Abarrotes" },
               { id: "bebidas", label: "🥤 Bebidas y Licores" },
               { id: "aseo", label: "🧼 Aseo y Hogar" },
@@ -1679,7 +1681,7 @@ const POSBarcodeManagerPage = () => {
                 key={p.id}
                 type="button"
                 onClick={() => setSelectedPasillo(p.id)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition ${
+                className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition shrink-0 whitespace-nowrap ${
                   selectedPasillo === p.id
                     ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
                     : "bg-ui-bg-subtle text-ui-fg-muted hover:bg-ui-bg-base"
@@ -1692,15 +1694,16 @@ const POSBarcodeManagerPage = () => {
 
           {/* BARRA DE GUARDADO RÁPIDO SI HAY CAMBIOS PENDIENTES */}
           {Object.keys(rowEdits).length > 0 && (
-            <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl flex items-center justify-between gap-3">
+            <div className="sticky bottom-2 z-20 p-3 bg-amber-50 border-2 border-amber-400 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-lg">
               <div className="text-xs font-bold text-amber-900">
-                ✏️ Tienes {Object.keys(rowEdits).length} producto(s) con cambios de precio o porcentaje sin guardar.
+                ✏️ Tienes {Object.keys(rowEdits).length} producto(s) con cambios sin guardar.
               </div>
-              <div className="flex items-center gap-2">
+              <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
                 <Button
                   size="small"
                   variant="secondary"
                   type="button"
+                  className="w-full sm:w-auto justify-center"
                   onClick={() => setRowEdits({})}
                 >
                   Descartar
@@ -1710,17 +1713,187 @@ const POSBarcodeManagerPage = () => {
                   variant="primary"
                   type="button"
                   isLoading={savingId === "all"}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                  className="w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
                   onClick={handleSaveAllEdits}
                 >
-                  💾 Guardar Todos ({Object.keys(rowEdits).length})
+                  💾 Guardar ({Object.keys(rowEdits).length})
                 </Button>
               </div>
             </div>
           )}
 
-          {/* PRODUCT LIST WITH BIDIRECTIONAL EDITING (% <-> $) */}
-          <div className="overflow-x-auto border rounded-xl">
+          {/* VISTA MÓVIL Y TABLET VERTICAL EN TARJETAS (SIN SCROLL HORIZONTAL) */}
+          <div className="block lg:hidden space-y-3">
+            {filteredProducts.map((p) => {
+              const isEdited = Boolean(rowEdits[p.id])
+              const cur = getRowEditState(p)
+
+              return (
+                <div
+                  key={p.id}
+                  className={`rounded-2xl border p-3.5 flex flex-col gap-3 transition ${
+                    isEdited
+                      ? "bg-amber-50/70 border-amber-400 shadow-sm"
+                      : "bg-ui-bg-subtle/30 border-ui-border-base"
+                  }`}
+                >
+                  {/* Encabezado de tarjeta: foto + nombre + editar/eliminar */}
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <img
+                        src={p.imageUrl}
+                        alt={p.title}
+                        className="w-12 h-12 object-cover rounded-xl border bg-ui-bg-subtle shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div className="font-extrabold text-xs sm:text-sm text-ui-fg-base leading-snug line-clamp-2">
+                          {p.title}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                          <Badge color="blue" className="text-[10px] font-bold">
+                            {p.categoryName}
+                          </Badge>
+                          <span className="font-mono text-[10px] text-ui-fg-muted">
+                            {p.barcode}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => openEditDetailsModal(p)}
+                        className="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300"
+                        title="Editar nombre, pasillo o foto"
+                      >
+                        ✏️
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteProduct(p.id, p.title)}
+                        className="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200"
+                        title="Eliminar producto"
+                      >
+                        🗑️
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Costo Base */}
+                  <div className="bg-ui-bg-base rounded-xl border p-2.5">
+                    <label className="text-[11px] font-bold text-ui-fg-muted block mb-1">
+                      Costo Base ($ COP)
+                    </label>
+                    <Input
+                      type="text"
+                      inputMode="numeric"
+                      size="small"
+                      value={cur.costStr}
+                      onChange={(e) => updateCatalogRow(p, "costCop", e.target.value)}
+                      className="font-mono text-sm font-bold"
+                    />
+                  </div>
+
+                  {/* Detal y Mayorista en cuadrícula 1 col en celular, 2 cols en tablet */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="bg-emerald-50/50 rounded-xl border border-emerald-200 p-2.5 space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-extrabold text-emerald-900">
+                          🛍️ Detal Personas
+                        </span>
+                        <span className="font-semibold text-emerald-700">
+                          +{formatCop(cur.detalPrice - cur.costCop)}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-16 shrink-0">
+                          <Input
+                            type="text"
+                            inputMode="numeric"
+                            size="small"
+                            value={cur.detalPctStr}
+                            onChange={(e) => updateCatalogRow(p, "detalPct", e.target.value)}
+                            className="font-mono text-xs font-bold text-emerald-700"
+                          />
+                        </div>
+                        <span className="text-xs font-bold text-emerald-700 shrink-0">% ↔ $</span>
+                        <div className="flex-1 min-w-0">
+                          <Input
+                            type="text"
+                            inputMode="numeric"
+                            size="small"
+                            value={cur.detalPriceStr}
+                            onChange={(e) => updateCatalogRow(p, "detalPrice", e.target.value)}
+                            className="font-mono text-xs font-black text-emerald-800"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-blue-50/50 rounded-xl border border-blue-200 p-2.5 space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-extrabold text-blue-900">
+                          📦 Mayorista Tiendas
+                        </span>
+                        <span className="font-semibold text-blue-700">
+                          +{formatCop(cur.mayorPrice - cur.costCop)}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-16 shrink-0">
+                          <Input
+                            type="text"
+                            inputMode="numeric"
+                            size="small"
+                            value={cur.mayorPctStr}
+                            onChange={(e) => updateCatalogRow(p, "mayorPct", e.target.value)}
+                            className="font-mono text-xs font-bold text-blue-700"
+                          />
+                        </div>
+                        <span className="text-xs font-bold text-blue-700 shrink-0">% ↔ $</span>
+                        <div className="flex-1 min-w-0">
+                          <Input
+                            type="text"
+                            inputMode="numeric"
+                            size="small"
+                            value={cur.mayorUnitPriceStr}
+                            onChange={(e) => updateCatalogRow(p, "mayorUnitPrice", e.target.value)}
+                            className="font-mono text-xs font-black text-blue-800"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Acciones rápidas de tarjeta */}
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleSaveCatalogItemMargin(p, 20, 15)}
+                      className="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200"
+                    >
+                      Restablecer 20% / 15%
+                    </button>
+                    {isEdited && (
+                      <Button
+                        size="small"
+                        variant="primary"
+                        type="button"
+                        isLoading={savingId === p.id}
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                        onClick={() => handleSaveRowEdit(p)}
+                      >
+                        💾 Guardar
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          {/* VISTA ESCRITORIO EN TABLA COMPACTA */}
+          <div className="hidden lg:block overflow-x-auto border rounded-xl">
             <Table>
               <Table.Header>
                 <Table.Row className="bg-ui-bg-subtle">
@@ -1892,9 +2065,9 @@ const POSBarcodeManagerPage = () => {
 
       {/* PESTAÑA 2: ETIQUETAS & REPORTES */}
       {activeTab === "etiquetas" && (
-        <div className="bg-ui-bg-base border rounded-2xl p-6 shadow-sm flex flex-col gap-6">
+        <div className="bg-ui-bg-base border rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col gap-5 sm:gap-6">
           <div>
-            <Heading level="h2" className="text-base font-black text-ui-fg-base">
+            <Heading level="h2" className="text-sm sm:text-base font-black text-ui-fg-base">
               Herramientas de Impresión & Exportación Comercial
             </Heading>
             <Text className="text-xs text-ui-fg-muted mt-1">
@@ -1902,41 +2075,41 @@ const POSBarcodeManagerPage = () => {
             </Text>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 border rounded-2xl bg-ui-bg-subtle flex flex-col justify-between">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-4 sm:p-5 border rounded-2xl bg-ui-bg-subtle flex flex-col justify-between gap-4">
               <div>
                 <div className="text-2xl mb-2">🏷️</div>
                 <div className="text-sm font-bold text-ui-fg-base mb-1">
                   Etiquetas de Góndola para Estantería
                 </div>
-                <div className="text-xs text-ui-fg-muted mb-4">
+                <div className="text-xs text-ui-fg-muted">
                   Imprime etiquetas físicas con precio Detal (Personas) y precio Mayorista (Tiendas) listas para pegar en los pasillos.
                 </div>
               </div>
               <Button
                 variant="primary"
                 size="small"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                className="w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
                 onClick={handlePrintShelfLabels}
               >
                 🖨️ Generar e Imprimir Etiquetas
               </Button>
             </div>
 
-            <div className="p-5 border rounded-2xl bg-ui-bg-subtle flex flex-col justify-between">
+            <div className="p-4 sm:p-5 border rounded-2xl bg-ui-bg-subtle flex flex-col justify-between gap-4">
               <div>
                 <div className="text-2xl mb-2">📊</div>
                 <div className="text-sm font-bold text-ui-fg-base mb-1">
                   Exportar Catálogo a Excel (.CSV)
                 </div>
-                <div className="text-xs text-ui-fg-muted mb-4">
+                <div className="text-xs text-ui-fg-muted">
                   Descarga un archivo con todos los productos, pasillos, costos base, márgenes y precios comerciales.
                 </div>
               </div>
               <Button
                 variant="secondary"
                 size="small"
-                className="font-bold"
+                className="w-full sm:w-auto justify-center font-bold"
                 onClick={handleExportCsv}
               >
                 📥 Descargar Excel (.CSV)
@@ -1947,8 +2120,8 @@ const POSBarcodeManagerPage = () => {
       )}
       {/* MODAL EDITAR NOMBRE, PASILLO Y FOTO */}
       {editingProduct && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-          <div className="bg-ui-bg-base border rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
+        <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-ui-bg-base border rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl flex flex-col gap-4">
             <div className="flex items-center justify-between border-b pb-3">
               <Heading level="h2" className="text-base font-black">
                 ✏️ Editar Producto
@@ -1956,7 +2129,7 @@ const POSBarcodeManagerPage = () => {
               <button
                 type="button"
                 onClick={() => setEditingProduct(null)}
-                className="text-xs font-bold text-ui-fg-muted hover:text-ui-fg-base"
+                className="text-xs font-bold text-ui-fg-muted hover:text-ui-fg-base px-2 py-1 rounded-lg bg-ui-bg-subtle"
               >
                 ✕ Cerrar
               </button>
@@ -1979,9 +2152,10 @@ const POSBarcodeManagerPage = () => {
                   Pasillo / Categoría
                 </label>
                 <select
+                  aria-label="Editar pasillo o categoría"
                   value={editCategoryId}
                   onChange={(e) => setEditCategoryId(e.target.value)}
-                  className="w-full h-8 px-2.5 rounded-lg border bg-ui-bg-field text-xs text-ui-fg-base"
+                  className="w-full h-10 sm:h-9 px-2.5 rounded-lg border bg-ui-bg-field text-xs text-ui-fg-base"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -2000,10 +2174,10 @@ const POSBarcodeManagerPage = () => {
                     <img
                       src={editImageUrl}
                       alt={editTitle}
-                      className="w-14 h-14 object-cover rounded-xl border"
+                      className="w-14 h-14 object-cover rounded-xl border shrink-0"
                     />
                   )}
-                  <label className="flex-1 h-10 px-3 rounded-lg border border-dashed border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50 cursor-pointer flex items-center justify-center text-xs font-bold text-emerald-800">
+                  <label className="flex-1 min-h-[42px] px-3 py-2 rounded-lg border border-dashed border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50 cursor-pointer flex items-center justify-center text-center text-xs font-bold text-emerald-800">
                     📷 Subir nueva foto desde equipo/celular
                     <input type="file" accept="image/*" className="hidden" onChange={handleEditImageFile} />
                   </label>
@@ -2018,11 +2192,12 @@ const POSBarcodeManagerPage = () => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t">
+            <div className="grid grid-cols-2 sm:flex justify-end gap-2 pt-3 border-t">
               <Button
                 size="small"
                 variant="secondary"
                 type="button"
+                className="w-full sm:w-auto justify-center"
                 onClick={() => setEditingProduct(null)}
               >
                 Cancelar
@@ -2032,7 +2207,7 @@ const POSBarcodeManagerPage = () => {
                 variant="primary"
                 type="button"
                 isLoading={savingEditModal}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                className="w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
                 onClick={handleSaveEditDetails}
               >
                 💾 Guardar Cambios

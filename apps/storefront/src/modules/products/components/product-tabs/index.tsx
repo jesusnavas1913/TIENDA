@@ -52,8 +52,8 @@ const ProductInfoTab = ({ product }: ProductTabsProps) => {
       ? meta.detal_label
       : "Precio por Unidad"
   return (
-    <div className="text-small-regular py-8">
-      <div className="grid grid-cols-2 gap-x-8">
+    <div className="text-small-regular py-5 sm:py-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-x-8">
         <div className="flex flex-col gap-y-4">
           <div>
             <span className="font-semibold">Código de Barras GS1</span>

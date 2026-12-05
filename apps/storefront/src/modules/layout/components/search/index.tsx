@@ -191,7 +191,7 @@ const Search = () => {
                   <LocalizedClientLink
                     href={`/products/${p.handle}`}
                     onClick={close}
-                    className="w-20 h-20 rounded-xl overflow-hidden bg-slate-100 shrink-0"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-100 shrink-0"
                   >
                     <Thumbnail
                       thumbnail={p.thumbnail}
@@ -227,12 +227,12 @@ const Search = () => {
                         onClick={() =>
                           handleQuickAdd(info.detalVar?.id, detalKey)
                         }
-                        className="px-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold flex flex-col items-center leading-tight"
+                        className="px-1.5 sm:px-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-[11px] font-extrabold flex flex-col items-center leading-tight"
                       >
                         <span>
                           {addedId === detalKey
                             ? "✓ Agregado"
-                            : "🛍️ + Detal Personas"}
+                            : "🛍️ + Detal"}
                         </span>
                         <span className="text-[10px] font-normal opacity-95">
                           {formatCOP(info.detalCop)}
@@ -246,12 +246,12 @@ const Search = () => {
                           onClick={() =>
                             handleQuickAdd(info.mayorVar?.id, mayorKey)
                           }
-                          className="px-2 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold flex flex-col items-center leading-tight"
+                          className="px-1.5 sm:px-2 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] sm:text-[11px] font-extrabold flex flex-col items-center leading-tight"
                         >
                           <span>
                             {addedId === mayorKey
                               ? "✓ Agregado"
-                              : "📦 + Mayorista Tiendas"}
+                              : "📦 + Mayorista"}
                           </span>
                           <span className="text-[10px] font-semibold">
                             {formatCOP(info.mayorCop)}

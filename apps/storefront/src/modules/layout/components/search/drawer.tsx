@@ -27,7 +27,7 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-hidden">
-          <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+          <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-3 sm:pl-10">
             <Transition.Child
               as={Fragment}
               enter="transform transition ease-in-out duration-300"
@@ -38,19 +38,19 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
               leaveTo="translate-x-full"
             >
               <Dialog.Panel
-                className="pointer-events-auto w-screen max-w-md"
+                className="pointer-events-auto w-screen max-w-full sm:max-w-md h-[100dvh]"
                 data-testid="search-drawer"
               >
                 <div className="flex h-full flex-col border-l border-ui-border-base bg-ui-bg-base shadow-elevation-modal">
-                  <div className="flex items-center justify-between border-b border-ui-border-base px-4 py-3 bg-emerald-900 text-white">
-                    <Dialog.Title className="text-base font-extrabold">
-                      🔍 Buscador Inteligente • Mayor y Detal (COP)
+                  <div className="flex items-center justify-between gap-2 border-b border-ui-border-base px-3.5 sm:px-4 py-3 bg-emerald-900 text-white">
+                    <Dialog.Title className="text-sm sm:text-base font-extrabold truncate">
+                      🔍 Buscador • Mayor y Detal (COP)
                     </Dialog.Title>
                     <button
                       type="button"
                       onClick={close}
                       aria-label="Cerrar buscador"
-                      className="text-white/80 hover:text-white"
+                      className="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 shrink-0"
                       data-testid="close-search-drawer"
                     >
                       <XMark />

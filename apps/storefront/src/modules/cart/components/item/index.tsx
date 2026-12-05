@@ -18,10 +18,16 @@ import { useState } from "react"
 type ItemProps = {
   item: HttpTypes.StoreCartLineItem
   type?: "full" | "preview"
+  layout?: "row" | "card"
   currencyCode: string
 }
 
-const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
+const Item = ({
+  item,
+  type = "full",
+  layout = "row",
+  currencyCode,
+}: ItemProps) => {
   const [updating, setUpdating] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
@@ -45,6 +51,95 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       .finally(() => {
         setUpdating(false)
       })
+  }
+
+  if (layout === "card") {
+    return (
+      <div
+        className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 flex flex-col gap-3"
+        data-testid="product-row-mobile"
+      >
+        <div className="flex items-start gap-3">
+          <LocalizedClientLink
+            href={`/products/${item.product_handle}`}
+            className="w-16 h-16 rounded-xl overflow-hidden bg-white border border-slate-200 shrink-0"
+          >
+            <Thumbnail
+              thumbnail={item.thumbnail}
+              images={item.variant?.product?.images}
+              size="square"
+            />
+          </LocalizedClientLink>
+          <div className="flex-1 min-w-0">
+            <LocalizedClientLink href={`/products/${item.product_handle}`}>
+              <Text
+                className="text-sm font-extrabold text-slate-900 line-clamp-2 leading-snug"
+                data-testid="product-title-mobile"
+              >
+                {item.product_title}
+              </Text>
+            </LocalizedClientLink>
+            <div className="mt-0.5 text-xs text-slate-600">
+              <LineItemOptions
+                variant={item.variant}
+                data-testid="product-variant-mobile"
+              />
+            </div>
+            <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+              <span>Unit:</span>
+              <LineItemUnitPrice
+                item={item}
+                style="tight"
+                currencyCode={currencyCode}
+              />
+            </div>
+          </div>
+          <div className="text-right shrink-0">
+            <LineItemPrice
+              item={item}
+              style="tight"
+              currencyCode={currencyCode}
+            />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
+          <DeleteButton
+            id={item.id}
+            data-testid="product-delete-button-mobile"
+          >
+            Quitar
+          </DeleteButton>
+          <div className="flex items-center gap-2">
+            {updating && <Spinner />}
+            <div className="flex items-center border border-slate-300 rounded-xl bg-white">
+              <button
+                type="button"
+                aria-label="Disminuir cantidad"
+                disabled={updating || item.quantity <= 1}
+                onClick={() => changeQuantity(item.quantity - 1)}
+                className="w-10 h-10 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 rounded-l-xl disabled:opacity-40"
+              >
+                −
+              </button>
+              <span className="w-10 text-center text-sm font-extrabold text-slate-900">
+                {item.quantity}
+              </span>
+              <button
+                type="button"
+                aria-label="Aumentar cantidad"
+                disabled={updating}
+                onClick={() => changeQuantity(item.quantity + 1)}
+                className="w-10 h-10 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 rounded-r-xl"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+        <ErrorMessage error={error} data-testid="product-error-message-mobile" />
+      </div>
+    )
   }
 
   return (
