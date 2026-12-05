@@ -249,12 +249,10 @@ const POSBarcodeManagerPage = () => {
           const parsed = aiJson.products.map((item: any) => {
             const pasillo = detectPasillo(item.pasilloName || item.title)
             const cost = Number(item.costCop) || 1200
-            const mUnits = Number(item.mayorUnits) || 12
             const dMargin = 20
             const mMargin = 15
             const dPrice = calcIndustrialPrice(cost, dMargin)
-            const mPrice = calcIndustrialPrice(cost * mUnits, mMargin)
-            const pum = Math.round(mPrice / mUnits)
+            const mPrice = calcIndustrialPrice(cost, mMargin)
             const barcode = `770${String(Date.now()).slice(-6)}${String(counter++).slice(-4)}`
             const img = detectImageUrl(item.title, pasillo.name)
 
@@ -268,13 +266,13 @@ const POSBarcodeManagerPage = () => {
               costCop: cost,
               detalMarginPct: dMargin,
               mayorMarginPct: mMargin,
-              mayorUnits: mUnits,
+              mayorUnits: 1,
               detalLabel: item.detalLabel || "Unidad",
-              mayorLabel: item.mayorLabel || `Caja x ${mUnits} uds`,
+              mayorLabel: "Precio Mayorista Tienda",
               detalPrice: dPrice,
               mayorPrice: mPrice,
-              pum,
-              ahorro: Math.max(0, dPrice - pum),
+              pum: mPrice,
+              ahorro: Math.max(0, dPrice - mPrice),
             }
           })
 
@@ -391,13 +389,12 @@ const POSBarcodeManagerPage = () => {
         const img = detectImageUrl(cleanTitle, pasillo.name)
         const barcode = `770${String(Date.now()).slice(-6)}${String(counter++).slice(-4)}`
 
-        // Margins: 20% Detal, 15% Mayor
+        // Margins: 20% Detal Personas, 15% Mayorista Tiendas (sin mínimos)
         const dMargin = 20
         const mMargin = 15
         const dPrice = calcIndustrialPrice(cost, dMargin)
-        const mPrice = calcIndustrialPrice(cost * mUnits, mMargin)
-        const pum = Math.round(mPrice / mUnits)
-        const ahorro = Math.max(0, dPrice - pum)
+        const mPrice = calcIndustrialPrice(cost, mMargin)
+        const ahorro = Math.max(0, dPrice - mPrice)
 
         parsed.push({
           id: `scan-${counter}`,
@@ -409,12 +406,12 @@ const POSBarcodeManagerPage = () => {
           costCop: cost,
           detalMarginPct: dMargin,
           mayorMarginPct: mMargin,
-          mayorUnits: mUnits,
+          mayorUnits: 1,
           detalLabel: dLabel,
-          mayorLabel: mLabel,
+          mayorLabel: "Precio Mayorista Tienda",
           detalPrice: dPrice,
           mayorPrice: mPrice,
-          pum,
+          pum: mPrice,
           ahorro,
         })
       }
@@ -441,9 +438,9 @@ const POSBarcodeManagerPage = () => {
           mayorMarginPct: type === "mayor" ? pct : item.mayorMarginPct,
         }
         next.detalPrice = calcIndustrialPrice(next.costCop, next.detalMarginPct)
-        next.mayorPrice = calcIndustrialPrice(next.costCop * next.mayorUnits, next.mayorMarginPct)
-        next.pum = Math.round(next.mayorPrice / next.mayorUnits)
-        next.ahorro = Math.max(0, next.detalPrice - next.pum)
+        next.mayorPrice = calcIndustrialPrice(next.costCop, next.mayorMarginPct)
+        next.pum = next.mayorPrice
+        next.ahorro = Math.max(0, next.detalPrice - next.mayorPrice)
         return next
       })
     )
@@ -455,9 +452,9 @@ const POSBarcodeManagerPage = () => {
       prev.map((item) => {
         const next = { ...item, detalMarginPct: pct, mayorMarginPct: pct }
         next.detalPrice = calcIndustrialPrice(next.costCop, pct)
-        next.mayorPrice = calcIndustrialPrice(next.costCop * next.mayorUnits, pct)
-        next.pum = Math.round(next.mayorPrice / next.mayorUnits)
-        next.ahorro = Math.max(0, next.detalPrice - next.pum)
+        next.mayorPrice = calcIndustrialPrice(next.costCop, pct)
+        next.pum = next.mayorPrice
+        next.ahorro = Math.max(0, next.detalPrice - next.mayorPrice)
         return next
       })
     )
@@ -486,9 +483,9 @@ const POSBarcodeManagerPage = () => {
             costCop: item.costCop,
             detalMarginPct: item.detalMarginPct,
             mayorMarginPct: item.mayorMarginPct,
-            mayorUnits: item.mayorUnits,
-            detalLabel: item.detalLabel,
-            mayorLabel: item.mayorLabel,
+            mayorUnits: 1,
+            detalLabel: "Unidad",
+            mayorLabel: "Precio Mayorista Tienda",
             detalPriceCop: item.detalPrice,
             mayorPriceCop: item.mayorPrice,
             imageUrl: item.imageUrl,
@@ -983,11 +980,9 @@ const POSBarcodeManagerPage = () => {
       "Pasillo",
       "Costo_Base_COP",
       "Margen_Detal_%",
-      "Precio_Detal_COP",
-      "Unidades_Caja_Mayor",
-      "Margen_Mayor_%",
-      "Precio_Mayor_COP",
-      "PUM_COP",
+      "Precio_Detal_Personas_COP",
+      "Margen_Mayorista_%",
+      "Precio_Mayorista_Tiendas_COP",
     ]
 
     const rows = filteredProducts.map((p) => [
@@ -997,10 +992,8 @@ const POSBarcodeManagerPage = () => {
       p.costCop,
       p.detalPct,
       p.detalPrice,
-      p.mayorUnits,
       p.mayorPct,
       p.mayorPrice,
-      Math.round(p.mayorPrice / p.mayorUnits),
     ])
 
     const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\r\n")
@@ -1008,7 +1001,7 @@ const POSBarcodeManagerPage = () => {
     const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
     link.href = url
-    link.setAttribute("download", `catalogo_supermercado_${new Date().toISOString().slice(0, 10)}.csv`)
+    link.setAttribute("download", `catalogo_max_ahorro_${new Date().toISOString().slice(0, 10)}.csv`)
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -1021,20 +1014,18 @@ const POSBarcodeManagerPage = () => {
     if (!win) return
     const cardsHtml = filteredProducts
       .map((p) => {
-        const pum = Math.round(p.mayorPrice / p.mayorUnits)
         return `
-        <div style="border: 2px solid #0f172a; padding: 12px; border-radius: 8px; font-family: sans-serif; background: #fff; page-break-inside: avoid;">
-          <div style="font-size: 10px; font-weight: bold; color: #047857;">${p.categoryName.toUpperCase()}</div>
+        <div style="border: 2px solid #14532d; padding: 12px; border-radius: 8px; font-family: sans-serif; background: #fff; page-break-inside: avoid;">
+          <div style="font-size: 10px; font-weight: bold; color: #ea580c;">MAX AHORRO MAYORISTA • ${p.categoryName.toUpperCase()}</div>
           <div style="font-size: 14px; font-weight: 900; margin: 4px 0 8px;">${p.title}</div>
           <div style="display: flex; gap: 8px; border-top: 1px dashed #cbd5e1; border-bottom: 1px dashed #cbd5e1; padding: 6px 0;">
             <div style="flex: 1; background: #ecfdf5; padding: 6px; border-radius: 4px;">
-              <div style="font-size: 9px; font-weight: bold; color: #065f46;">PRECIO AL DETAL</div>
+              <div style="font-size: 9px; font-weight: bold; color: #065f46;">DETAL (PERSONAS)</div>
               <div style="font-size: 18px; font-weight: 900; color: #065f46;">$ ${p.detalPrice.toLocaleString("es-CO")}</div>
             </div>
             <div style="flex: 1; background: #fffbeb; padding: 6px; border-radius: 4px;">
-              <div style="font-size: 9px; font-weight: bold; color: #92400e;">PRECIO MAYOR (x${p.mayorUnits} uds)</div>
-              <div style="font-size: 16px; font-weight: 900; color: #92400e;">$ ${p.mayorPrice.toLocaleString("es-CO")}</div>
-              <div style="font-size: 9px; font-weight: bold; color: #b45309;">PUM: $ ${pum.toLocaleString("es-CO")} / ud</div>
+              <div style="font-size: 9px; font-weight: bold; color: #92400e;">MAYORISTA (TIENDAS)</div>
+              <div style="font-size: 18px; font-weight: 900; color: #92400e;">$ ${p.mayorPrice.toLocaleString("es-CO")}</div>
             </div>
           </div>
           <div style="text-align: center; margin-top: 8px; font-family: monospace; font-size: 11px;">
@@ -1049,9 +1040,9 @@ const POSBarcodeManagerPage = () => {
       <html>
         <head><title>Etiquetas de Góndola - Max Ahorro Mayorista</title></head>
         <body style="padding: 16px; background: #f8fafc;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; background: #064e3b; color: white; padding: 12px; border-radius: 8px;">
-            <strong>ETIQUETAS DE GÓNDOLA (PRECIO DETAL, MAYOR Y PUM)</strong>
-            <button onclick="window.print()" style="background: #fbbf24; border: none; padding: 8px 16px; font-weight: bold; border-radius: 6px; cursor: pointer;">Imprimir Etiquetas</button>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; background: #14532d; color: white; padding: 12px; border-radius: 8px;">
+            <strong>MAX AHORRO MAYORISTA — ETIQUETAS DE GÓNDOLA (DETAL Y MAYORISTA TIENDAS)</strong>
+            <button onclick="window.print()" style="background: #f97316; color: white; border: none; padding: 8px 16px; font-weight: bold; border-radius: 6px; cursor: pointer;">Imprimir Etiquetas</button>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">${cardsHtml}</div>
         </body>
@@ -1075,7 +1066,7 @@ const POSBarcodeManagerPage = () => {
             </Badge>
           </div>
           <Text className="text-xs text-ui-fg-muted mt-1">
-            Gestión manual de productos, costos y precios (Detal Personas / Mayorista Tiendas 6+ uds) con sincronización en vivo.
+            Gestión manual de productos, costos y precios (Detal Personas 20% / Mayorista Tiendas 15%, sin mínimos) con sincronización en vivo.
           </Text>
         </div>
 
@@ -1919,7 +1910,7 @@ const POSBarcodeManagerPage = () => {
                   Etiquetas de Góndola para Estantería
                 </div>
                 <div className="text-xs text-ui-fg-muted mb-4">
-                  Imprime etiquetas físicas con precio Detal, precio Mayorista y PUM (Ley SIC Colombia) listas para pegar en los pasillos.
+                  Imprime etiquetas físicas con precio Detal (Personas) y precio Mayorista (Tiendas) listas para pegar en los pasillos.
                 </div>
               </div>
               <Button

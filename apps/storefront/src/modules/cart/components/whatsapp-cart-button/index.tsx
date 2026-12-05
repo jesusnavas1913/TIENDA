@@ -76,11 +76,11 @@ export function buildWhatsAppCartUrl(
 
   lines.push(
     `🚚 *Domicilio:* ${
-      freeShipping ? "¡GRATIS! 🎉" : isCOP ? "$ 6.000 COP" : "Estándar"
+      freeShipping ? "¡GRATIS! 🎉" : "A coordinar según zona"
     }`
   )
   lines.push(
-    `💰 *TOTAL A PAGAR: ${convertToLocale({
+    `💰 *TOTAL PRODUCTOS: ${convertToLocale({
       amount: subtotal,
       currency_code: currency,
     })}*`

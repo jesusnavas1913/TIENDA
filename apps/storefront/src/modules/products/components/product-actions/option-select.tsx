@@ -57,7 +57,11 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
                 )}
                 data-testid="option-button"
               >
-                {v}
+                {v.toLowerCase().includes("mayor")
+                  ? "📦 Mayorista (Tiendas)"
+                  : v.toLowerCase().includes("detal")
+                  ? "🛍️ Detal (Personas)"
+                  : v}
               </label>
             </div>
           )

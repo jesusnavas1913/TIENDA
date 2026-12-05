@@ -58,21 +58,18 @@ const ProductInfoTab = ({ product }: ProductTabsProps) => {
             <p>{product.origin_country || "Colombia (Max Ahorro Mayorista)"}</p>
           </div>
           <div>
-            <span className="font-semibold">Presentación Detal</span>
-            <p>{meta.detal_label || "1 Unidad Estándar"}</p>
+            <span className="font-semibold">Detal Personas</span>
+            <p>{meta.detal_label || "Precio por Unidad"}</p>
           </div>
         </div>
         <div className="flex flex-col gap-y-4">
           <div>
-            <span className="font-semibold">Presentación Mayorista</span>
-            <p>
-              {meta.mayor_label ||
-                `Caja / Paca x ${meta.mayor_units || 10} uds`}
-            </p>
+            <span className="font-semibold">Mayorista Tiendas</span>
+            <p>Precio especial para tiendas y negocios (sin unidades mínimas)</p>
           </div>
           <div>
-            <span className="font-semibold">Sede / Sucursal</span>
-            <p>{meta.sede || "Sede Principal"}</p>
+            <span className="font-semibold">Tienda</span>
+            <p>Max Ahorro Mayorista — ¡Tu aliado!</p>
           </div>
         </div>
       </div>
@@ -87,9 +84,9 @@ const ShippingInfoTab = () => {
         <div className="flex items-start gap-x-2">
           <FastDelivery />
           <div>
-            <span className="font-semibold">Entrega Express en 30 minutos</span>
+            <span className="font-semibold">Domicilios Directos — 320 788 7306</span>
             <p className="max-w-sm">
-              Recibe tu pedido fresco directamente en la puerta de tu casa con cadena de frío garantizada.
+              Cobertura en Juan Mina, Cuatro Bocas, Guaimaral - Paluato, Tubará - Bajo La Habana, Playa Tubará, Playa Mendoza - Palmarito y Caño Dulce - Puerto Caimán.
             </p>
           </div>
         </div>
