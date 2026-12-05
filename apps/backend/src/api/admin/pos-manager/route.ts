@@ -5,7 +5,6 @@ import {
 } from "@medusajs/framework/utils"
 import {
   createInventoryLevelsWorkflow,
-  createProductOptionsWorkflow,
   createProductsWorkflow,
   deleteProductsWorkflow,
   updateProductsWorkflow,
@@ -170,7 +169,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
       const baseCost =
         Number(meta.cost_cop) || inferCostFromIndustrialPrice(currentDetal, 20)
-      const unitsInMayor = Number(meta.mayor_units) || 10
+      const unitsInMayor = 1
       const dMargin =
         globalDetalMarginPct !== undefined && globalDetalMarginPct !== ""
           ? Number(globalDetalMarginPct)
@@ -198,13 +197,9 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
         newMayor = roundCop(currentMayor * factor)
       } else {
         // Fórmula Grandes Industrias: Precio Venta = Costo / (1 - %/100)
-        // Ej: 20% -> Costo / 0.80 | 15% -> Costo / 0.85
+        // Ej: 20% -> Costo / 0.80 | 15% -> Costo / 0.85 (sin mínimos en Mayorista Tiendas)
         newDetal = calcIndustrialPrice(baseCost, dMargin, disc)
-        newMayor = calcIndustrialPrice(
-          baseCost * unitsInMayor,
-          mMargin,
-          disc
-        )
+        newMayor = calcIndustrialPrice(baseCost, mMargin, disc)
       }
 
       await updateProductsWorkflow(req.scope).run({
@@ -444,32 +439,32 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
           images: [{ url: finalImg }],
           metadata: {
             barcode: cleanBarcode,
-            detal_label: detalLabel || "Unidad Estándar",
-            mayor_label: mayorLabel || `Caja Mayorista x ${mUnitsNum} uds`,
+            detal_label: detalLabel || "Unidad",
+            mayor_label: mayorLabel || "Precio Mayorista Tienda",
             cost_cop: baseCostNum,
             detal_margin_pct: dMarginNum,
             mayor_margin_pct: mMarginNum,
             mayor_units: mUnitsNum,
             discount_pct: discNum,
-            sede: sede || "Todas las Sedes",
+            sede: sede || "Sede Principal",
             stock_qty: Number(stockQty ?? 150),
             pasillo: pasillo || "Góndola Central",
           },
           options: [
             {
               title: "Modalidad",
-              values: ["Al Detal (Unidad)", "Al por Mayor (Caja / Bulto)"],
+              values: ["Detal (Personas)", "Mayorista (Tiendas)"],
             },
           ],
           variants: [
             {
-              title: "Al Detal (Unidad)",
+              title: "Detal (Personas)",
               sku: `DETAL-${cleanBarcode}-${uniqueSuffix}`,
               barcode: cleanBarcode,
               manage_inventory: false,
               allow_backorder: true,
               options: {
-                Modalidad: "Al Detal (Unidad)",
+                Modalidad: "Detal (Personas)",
               },
               prices: [
                 { amount: detalCopNum, currency_code: "cop" },
@@ -484,13 +479,13 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
               ],
             },
             {
-              title: "Al por Mayor (Caja / Bulto)",
+              title: "Mayorista (Tiendas)",
               sku: `MAYOR-${cleanBarcode}-${uniqueSuffix}`,
               barcode: `${cleanBarcode}-M`,
               manage_inventory: false,
               allow_backorder: true,
               options: {
-                Modalidad: "Al por Mayor (Caja / Bulto)",
+                Modalidad: "Mayorista (Tiendas)",
               },
               prices: [
                 { amount: mayorCopNum, currency_code: "cop" },

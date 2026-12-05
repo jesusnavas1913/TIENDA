@@ -35,10 +35,9 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
   const [costCop, setCostCop] = useState<string>("5000")
   const [detalMarginPct, setDetalMarginPct] = useState<string>("20")
   const [mayorMarginPct, setMayorMarginPct] = useState<string>("15")
-  const [mayorUnits, setMayorUnits] = useState<string>("10")
   const [discountPct, setDiscountPct] = useState<string>("0")
-  const [detalPrice, setDetalPrice] = useState<string>("6000")
-  const [mayorPrice, setMayorPrice] = useState<string>("57500")
+  const [detalPrice, setDetalPrice] = useState<string>("6250")
+  const [mayorPrice, setMayorPrice] = useState<string>("5882")
   const [detalLabel, setDetalLabel] = useState<string>("")
   const [mayorLabel, setMayorLabel] = useState<string>("")
   const [saving, setSaving] = useState(false)
@@ -66,8 +65,8 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
       return p?.amount ?? fb
     }
 
-    const dPrice = getCop(detalVar, 6500)
-    const mPrice = getCop(mayorVar, 57500)
+    const dPrice = getCop(detalVar, 6250)
+    const mPrice = getCop(mayorVar, 5882)
     const meta = data.metadata || {}
 
     const bc =
@@ -83,7 +82,6 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
       roundCop(dPrice * getIndustrialDivisor(dPct))
     const mPct =
       meta.mayor_margin_pct !== undefined ? Number(meta.mayor_margin_pct) : 15
-    const mUnits = Number(meta.mayor_units) || 10
     const disc = Number(meta.discount_pct || 0)
 
     setBarcode(bc)
@@ -91,29 +89,26 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
     setCostCop(String(cCop))
     setDetalMarginPct(String(dPct))
     setMayorMarginPct(String(mPct))
-    setMayorUnits(String(mUnits))
     setDiscountPct(String(disc))
     setDetalPrice(String(dPrice))
     setMayorPrice(String(mPrice))
-    setDetalLabel(meta.detal_label || "Unidad Estándar")
-    setMayorLabel(meta.mayor_label || "Caja Mayorista")
+    setDetalLabel(meta.detal_label || "Unidad")
+    setMayorLabel(meta.mayor_label || "Precio Mayorista Tienda")
   }, [data])
 
   const recalc = (
     cStr: string,
     dPctStr: string,
     mPctStr: string,
-    uStr: string,
     discStr: string
   ) => {
     const cost = Number(cStr) || 0
     const dPct = Number(dPctStr) || 0
     const mPct = Number(mPctStr) || 0
-    const units = Math.max(1, Number(uStr) || 10)
     const disc = Math.min(90, Math.max(0, Number(discStr) || 0))
     if (cost > 0) {
       setDetalPrice(String(calcIndustrialPrice(cost, dPct, disc)))
-      setMayorPrice(String(calcIndustrialPrice(cost * units, mPct, disc)))
+      setMayorPrice(String(calcIndustrialPrice(cost, mPct, disc)))
     }
   }
 
@@ -137,7 +132,7 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
           costCop: Number(costCop),
           detalMarginPct: Number(detalMarginPct),
           mayorMarginPct: Number(mayorMarginPct),
-          mayorUnits: Number(mayorUnits),
+          mayorUnits: 1,
           discountPct: Number(discountPct),
           detalPriceCop: Number(detalPrice),
           mayorPriceCop: Number(mayorPrice),
@@ -158,22 +153,22 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
   }
 
   return (
-    <Container className="p-6 border-2 border-emerald-500/30">
-      <div className="flex items-center justify-between mb-4">
+    <Container className="p-4 sm:p-6 border-2 border-emerald-500/30">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <Badge color="green">CALCULADORA DE PORCENTAJES (%)</Badge>
             <Badge color="blue">EAN-13 / GS1 770</Badge>
           </div>
-          <Heading level="h2">
-            Control Individual: Porcentaje de Ganancia (%), Código de Barras e Imagen
+          <Heading level="h2" className="text-sm sm:text-base">
+            Control Individual: Precios Detal y Mayorista Tiendas (Sin Mínimos)
           </Heading>
           <Text className="text-xs text-ui-fg-subtle">
-            Ajusta el Costo Base y los Porcentajes (%) Al Detal y Al por Mayor para calcular automáticamente el precio en Pesos Colombianos ($ COP).
+            Ajusta el Costo Base y los Porcentajes (%) Al Detal (20%) y Mayorista Tiendas (15%) en Pesos Colombianos ($ COP).
           </Text>
         </div>
 
-        <div className="bg-ui-bg-subtle px-4 py-2 rounded-lg border text-center font-mono">
+        <div className="bg-ui-bg-subtle px-4 py-2 rounded-lg border text-center font-mono shrink-0">
           <div className="tracking-[3px] font-extrabold text-sm">
             ||| |||| || |||| |||
           </div>
@@ -182,83 +177,51 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
       </div>
 
       {/* Row 1: Cost & Percentages Calculator */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 bg-ui-bg-subtle p-4 rounded-xl border mb-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-ui-bg-subtle p-3.5 sm:p-4 rounded-xl border mb-4">
         <div>
           <Text className="text-xs font-bold mb-1">
             💵 Costo Base ($ COP)
           </Text>
           <Input
-            type="number"
+            type="text"
+            inputMode="numeric"
             value={costCop}
             onChange={(e) => {
-              setCostCop(e.target.value)
-              recalc(
-                e.target.value,
-                detalMarginPct,
-                mayorMarginPct,
-                mayorUnits,
-                discountPct
-              )
+              const v = e.target.value.replace(/[^0-9]/g, "")
+              setCostCop(v)
+              recalc(v, detalMarginPct, mayorMarginPct, discountPct)
             }}
           />
         </div>
 
         <div>
           <Text className="text-xs font-bold mb-1">
-            🛍️ % Ganancia Detal
+            🛍️ % Ganancia Detal Personas
           </Text>
           <Input
-            type="number"
+            type="text"
+            inputMode="numeric"
             value={detalMarginPct}
             onChange={(e) => {
-              setDetalMarginPct(e.target.value)
-              recalc(
-                costCop,
-                e.target.value,
-                mayorMarginPct,
-                mayorUnits,
-                discountPct
-              )
+              const v = e.target.value.replace(/[^0-9]/g, "")
+              setDetalMarginPct(v)
+              recalc(costCop, v, mayorMarginPct, discountPct)
             }}
           />
         </div>
 
         <div>
           <Text className="text-xs font-bold mb-1">
-            📦 % Ganancia Mayor
+            📦 % Ganancia Mayorista Tiendas
           </Text>
           <Input
-            type="number"
+            type="text"
+            inputMode="numeric"
             value={mayorMarginPct}
             onChange={(e) => {
-              setMayorMarginPct(e.target.value)
-              recalc(
-                costCop,
-                detalMarginPct,
-                e.target.value,
-                mayorUnits,
-                discountPct
-              )
-            }}
-          />
-        </div>
-
-        <div>
-          <Text className="text-xs font-bold mb-1">
-            📦 Uds por Caja Mayor
-          </Text>
-          <Input
-            type="number"
-            value={mayorUnits}
-            onChange={(e) => {
-              setMayorUnits(e.target.value)
-              recalc(
-                costCop,
-                detalMarginPct,
-                mayorMarginPct,
-                e.target.value,
-                discountPct
-              )
+              const v = e.target.value.replace(/[^0-9]/g, "")
+              setMayorMarginPct(v)
+              recalc(costCop, detalMarginPct, v, discountPct)
             }}
           />
         </div>
@@ -268,43 +231,41 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
             🏷️ % Descuento Oferta
           </Text>
           <Input
-            type="number"
+            type="text"
+            inputMode="numeric"
             value={discountPct}
             onChange={(e) => {
-              setDiscountPct(e.target.value)
-              recalc(
-                costCop,
-                detalMarginPct,
-                mayorMarginPct,
-                mayorUnits,
-                e.target.value
-              )
+              const v = e.target.value.replace(/[^0-9]/g, "")
+              setDiscountPct(v)
+              recalc(costCop, detalMarginPct, mayorMarginPct, v)
             }}
           />
         </div>
       </div>
 
       {/* Row 2: Resulting Prices, Barcode & Image */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <div>
           <Text className="text-xs font-bold mb-1">
-            🛍️ Precio Venta Al Detal Resultante ($ COP)
+            🛍️ Precio Detal Personas ($ COP)
           </Text>
           <Input
-            type="number"
+            type="text"
+            inputMode="numeric"
             value={detalPrice}
-            onChange={(e) => setDetalPrice(e.target.value)}
+            onChange={(e) => setDetalPrice(e.target.value.replace(/[^0-9]/g, ""))}
           />
         </div>
 
         <div>
           <Text className="text-xs font-bold mb-1">
-            📦 Precio Venta Mayorista Resultante ($ COP)
+            📦 Precio Mayorista Tiendas ($ COP)
           </Text>
           <Input
-            type="number"
+            type="text"
+            inputMode="numeric"
             value={mayorPrice}
-            onChange={(e) => setMayorPrice(e.target.value)}
+            onChange={(e) => setMayorPrice(e.target.value.replace(/[^0-9]/g, ""))}
           />
         </div>
 
@@ -318,8 +279,8 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
               onChange={(e) => setBarcode(e.target.value)}
               placeholder="770..."
             />
-            <Button variant="secondary" type="button" onClick={generateEAN}>
-              🎲 Generar 770
+            <Button variant="secondary" type="button" onClick={generateEAN} className="shrink-0">
+              🎲 770
             </Button>
           </div>
         </div>
@@ -346,7 +307,7 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
 
         <div>
           <Text className="text-xs font-bold mb-1">
-            🛍️ Etiqueta Formato Al Detal
+            🛍️ Etiqueta Detal Personas
           </Text>
           <Input
             value={detalLabel}
@@ -356,7 +317,7 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
 
         <div>
           <Text className="text-xs font-bold mb-1">
-            📦 Etiqueta Formato Al por Mayor
+            📦 Etiqueta Mayorista Tiendas
           </Text>
           <Input
             value={mayorLabel}
@@ -370,6 +331,7 @@ const ProductBarcodeImageWidget = ({ data }: { data: any }) => {
           variant="primary"
           isLoading={saving}
           onClick={handleQuickSave}
+          className="w-full sm:w-auto justify-center"
         >
           💾 Guardar Porcentajes (%), Precios e Imagen
         </Button>

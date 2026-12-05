@@ -3,16 +3,14 @@ import { TagSolid } from "@medusajs/icons"
 import {
   Badge,
   Button,
-  Container,
   Heading,
   Input,
-  Select,
   Table,
   Text,
   Textarea,
   toast,
 } from "@medusajs/ui"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 const roundCop = (val: number) => Math.max(100, Math.round(val))
 
@@ -81,7 +79,6 @@ const POSBarcodeManagerPage = () => {
   const [newDetalPriceStr, setNewDetalPriceStr] = useState<string>("")
   const [newMayorPctStr, setNewMayorPctStr] = useState<string>("15")
   const [newMayorUnitPriceStr, setNewMayorUnitPriceStr] = useState<string>("")
-  const [newMayorUnitsStr, setNewMayorUnitsStr] = useState<string>("12")
   const [newImageUrl, setNewImageUrl] = useState<string>("")
   const [creatingManual, setCreatingManual] = useState<boolean>(false)
 
@@ -336,22 +333,7 @@ const POSBarcodeManagerPage = () => {
       for (const line of lines) {
         if (/^(p[aá]g|factura|total|subtotal|nit|fecha|cliente|resoluci)/i.test(line)) continue
 
-        let mUnits = 12
-        let mLabel = "Caja x 12 uds"
         let dLabel = "Unidad"
-
-        // Packaging & Units detection
-        const uMatch =
-          line.match(/(?:paca|caja|fardo|pack|x|promo)?\s*[xX*]\s*(\d{1,3})/i) ||
-          line.match(/(\d{1,2})[xX](\d+g|\d+ml|\d+lt)?/i)
-        if (uMatch && uMatch[1]) {
-          const parsedU = parseInt(uMatch[1], 10)
-          if (parsedU > 1 && parsedU <= 100) mUnits = parsedU
-        }
-
-        if (/paca/i.test(line)) mLabel = `Paca x ${mUnits} uds`
-        else if (/caja/i.test(line)) mLabel = `Caja x ${mUnits} uds`
-        else mLabel = `Empaque x ${mUnits} uds`
 
         if (/tub|crema|deo/i.test(line)) dLabel = "Tubo / Unidad"
         else if (/jab|barra/i.test(line)) dLabel = "Barra / Unidad"
@@ -1693,6 +1675,11 @@ const POSBarcodeManagerPage = () => {
           </div>
 
           {/* BARRA DE GUARDADO RÁPIDO SI HAY CAMBIOS PENDIENTES */}
+          {loading && products.length === 0 && (
+            <div className="py-10 text-center text-xs font-bold text-ui-fg-muted">
+              ⏳ Cargando catálogo de productos...
+            </div>
+          )}
           {Object.keys(rowEdits).length > 0 && (
             <div className="sticky bottom-2 z-20 p-3 bg-amber-50 border-2 border-amber-400 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-lg">
               <div className="text-xs font-bold text-amber-900">
